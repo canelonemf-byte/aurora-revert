@@ -1,0 +1,76 @@
+{
+  "upload_type": "software",
+  "title": "AURORA-REVERT v4.1: dossier técnico, código de referencia y plan de validación",
+  "creators": [
+    {
+      "name": "López Paz, Lázaro",
+      "affiliation": "",
+      "orcid": "0000-0001-8601-1963"
+    }
+  ],
+  "description": "<p>Dossier técnico y código de referencia del programa de investigación traslacional AURORA-REVERT (AURORA-REVERT-TECH-004 v4.1) sobre estabilización y regresión parcial de placa aterosclerótica.</p><p><b>Autoría:</b> Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. ORCID 0000-0001-8601-1963.</p><p>Este depósito es una <b>propuesta de investigación</b>. No constituye un protocolo clínico autorizado, una guía terapéutica ni un producto sanitario aprobado. No prescribe fármacos, pautas de dosificación, parámetros operativos de láser, recetas de síntesis de nanomateriales ni decisiones médicas individuales.</p><p><b>Qué está verificado en esta edición:</b> el código de referencia (solver QUBO clásico, demostración VQE del Hamiltoniano didáctico de H<sub>2</sub>/STO-3G, viscosidad de Carreau-Yasuda con métricas TAWSS/OSI sobre series sintéticas, e identidades y unidades SI de Kedem-Katchalsky) y las correcciones documentales v4.1 (autoría y ORCID; VERVE-102 como ensayo de fase 1, Vafai et al.; citas del láser y de los BPQDs; calendario del Reglamento (UE) 2024/1689 modificado por 2026/1744; eliminación de la pauta cuantitativa de colchicina; Hamiltoniano citado como el ejemplo de H<sub>2</sub> en STO-3G). Las pruebas del software se documentan en docs/validacion/REPRODUCIBILIDAD.md.</p><p><b>Qué está pendiente:</b> las tareas T-05 a T-08 (espacio activo calculado para el VQE; unificación de umbrales de ICC, Ω y error CFD; verificación de la financiación del artículo del láser y análisis FTO; confirmación de la publicación en el DOUE del Ómnibus digital sobre IA). Permanecen sin fuente primaria verificada en esta edición, entre otros: la densidad de la sangre, los umbrales aterogénicos de TAWSS y OSI, las constantes de Pennes y Arrhenius, y la cifra de reducción de LDL-C durante 18–22 meses en primates asociada a STX-1150 (E-006, retirada a nivel E0).</p><p><b>Límites:</b> este repositorio no incluye recetas de síntesis de nanomateriales, dosis, parámetros operativos de láser ni protocolos de uso en pacientes. Esa parte queda a definir por el laboratorio, con aprobación del comité ético o regulatorio.</p><p>Licencias: el código (directorio code/) se publica bajo MIT; los documentos (docs/, README.md y data/) bajo CC BY 4.0. El registro de Zenodo declara una sola licencia (MIT); véanse LICENSE y LICENSE-docs en el archivo.</p>",
+  "access_right": "open",
+  "license": "mit",
+  "version": "4.1",
+  "publication_date": "2026-11-26",
+  "language": "spa",
+  "keywords": [
+    "AURORA-REVERT",
+    "atherosclerosis",
+    "placa aterosclerótica",
+    "hemodynamics",
+    "Carreau-Yasuda",
+    "Kedem-Katchalsky",
+    "hybrid quantum-classical computing",
+    "QUBO",
+    "VQE",
+    "EU AI Act",
+    "validación",
+    "reproducibilidad"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/canelonemf-byte/aurora-revert/tree/f7e8e51",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1056/NEJMoa2601283",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.3389/fcvm.2025.1652529",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.18632/aging.206205",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/eurheartj/ehaf190",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1039/d1nr01965a",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.3233/bir-1991-283-415",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Elaborado con asistencia de inteligencia artificial. Autor responsable: Lázaro López Paz, El Prat de Llobregat, Barcelona, España. Licencias: el código (code/) es MIT; los documentos (docs/, README.md, data/) son CC BY 4.0. El registro declara una sola licencia (MIT) porque Zenodo admite una por depósito y el tipo de recurso es Software. Consúltense LICENSE y LICENSE-docs en el archivo. La asistencia de IA no se lista como contributor: el tipo Other existe en Zenodo, pero el campo está pensado para personas u organizaciones (formato Apellido, Nombre), no para herramientas."
+}
