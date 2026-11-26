@@ -22,3 +22,8 @@ keywords:
   - Carreau-Yasuda
   - hybrid quantum-classical computing
   - EU AI Act
+doi: "10.5281/zenodo.24564988"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24564988"
+    description: "Registro en Zenodo de la versión 4.1"

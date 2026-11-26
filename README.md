@@ -1,5 +1,7 @@
 # PROYECTO AURORA-REVERT v4.1
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24564988.svg)](https://doi.org/10.5281/zenodo.24564988)
+
 Dossier técnico y código de referencia del programa de investigación traslacional **AURORA-REVERT** (`AURORA-REVERT-TECH-004 v4.1`) sobre estabilización y regresión parcial de placa aterosclerótica.
 
 **Autoría:** Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de inteligencia artificial. ORCID [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963).
