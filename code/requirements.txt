@@ -1,0 +1,5 @@
+# Dependencias del código de referencia AURORA-REVERT v4.1
+numpy>=1.24
+# qiskit es necesario para ejecutar de verdad el test VQE de demostración
+# (el solver QUBO y los tests de Carreau-Yasuda / Kedem-Katchalsky no lo requieren).
+qiskit>=1.0

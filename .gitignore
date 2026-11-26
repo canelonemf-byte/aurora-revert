@@ -1,0 +1,34 @@
+# Entorno local (no versionar)
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secretos y entorno
+.env
+.env.*
+*.pem
+*.key
+
+# Sistema y editores
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# Artefactos reconstruibles y PDF de terceros
+dist/
+build/
+out/
+*.pdf

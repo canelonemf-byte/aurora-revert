@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si utiliza este trabajo, cítalo según este archivo. Elaborado por Lázaro López Paz con asistencia de inteligencia artificial."
+title: "PROYECTO AURORA-REVERT"
+version: "4.1"
+date-released: "2026-11-26"
+type: software
+license: MIT
+authors:
+  - family-names: "López Paz"
+    given-names: "Lázaro"
+    orcid: "https://orcid.org/0000-0001-8601-1963"
+abstract: >-
+  Dossier técnico y código de referencia (v4.1) del programa de investigación
+  traslacional AURORA-REVERT sobre estabilización y regresión parcial de placa
+  aterosclerótica. Es una propuesta de investigación; no constituye un protocolo
+  clínico autorizado, una guía terapéutica ni un producto sanitario aprobado.
+  Elaborado por Lázaro López Paz con asistencia de inteligencia artificial.
+keywords:
+  - atherosclerosis
+  - plaque
+  - hemodynamics
+  - Carreau-Yasuda
+  - hybrid quantum-classical computing
+  - EU AI Act

@@ -1,0 +1,152 @@
+{
+  "proyecto": {
+    "meta": {
+      "id": "AURORA-REVERT-TECH-004",
+      "nombre": "PROYECTO AURORA-REVERT",
+      "version": "4.1",
+      "estado": "propuesta de investigación; sin protocolo autorizado",
+      "fecha": "2026-11-26",
+      "responsable": "Lázaro López Paz",
+      "tags": [
+        "aterosclerosis",
+        "placa",
+        "vve102",
+        "stx1150",
+        "laser_fibrocalcifico",
+        "nanomedicina",
+        "cfd",
+        "cuantico_hibrido",
+        "eu_ai_act",
+        "mdr"
+      ],
+      "esquema": "llp.proyecto.v1"
+    },
+    "objetivo": "Cartera modular de investigación traslacional sobre estabilización y regresión parcial de placa aterosclerótica, sin uso fuera de ensayos autorizados.",
+    "datos_clave": [
+      {
+        "tipo": "dato",
+        "texto": "VERVE-102 fase 1, n=35, Vafai et al., NEJM 2026;395(7):648-659, doi 10.1056/NEJMoa2601283, PMID 42187087",
+        "nivel": "E5"
+      },
+      {
+        "tipo": "dato",
+        "texto": "Laser fibrocalcifico ex vivo en arterias femorales humanas (Rajebahadur et al., Front Cardiovasc Med 2025, doi 10.3389/fcvm.2025.1652529; 1470 nm; Terra Quantum con Baylor; +28 % area luminal, 2,4x compliance)",
+        "nivel": "E2"
+      },
+      {
+        "tipo": "dato",
+        "texto": "BPQDs en raton ApoE-/-: -45,3 % area de placa (Zhang et al., Aging (Albany NY) 2025, doi 10.18632/aging.206205, PMC11892921); contrapunto de seguridad Chen et al., Nanoscale 2021, doi 10.1039/d1nr01965a",
+        "nivel": "E3"
+      },
+      {
+        "tipo": "dato",
+        "texto": "STX-1150 en fase 1 (fuente corporativa, Form 10-Q SEC septiembre 2026); datos iniciales previstos 1S 2027",
+        "nivel": "E3"
+      },
+      {
+        "tipo": "hipotesis",
+        "texto": "Regresion de placa con LDL-C intensivo sin eventos demostrados",
+        "nivel": "E1"
+      },
+      {
+        "tipo": "hipotesis",
+        "texto": "Hemodinamica no newtoniana con transporte transmural calibrado",
+        "nivel": "E1"
+      }
+    ],
+    "tareas": [
+      {
+        "id": "T-01",
+        "tarea": "Corregir fecha del AI Act a 2028 en todo el dossier",
+        "estado": "hecho",
+        "prioridad": "alta",
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-11-26"
+      },
+      {
+        "id": "T-02",
+        "tarea": "Corregir primer autor de VERVE-102 y confirmar PMID",
+        "estado": "hecho",
+        "prioridad": "alta",
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-11-26"
+      },
+      {
+        "id": "T-03",
+        "tarea": "Eliminar la dosis de colchicina del documento",
+        "estado": "hecho",
+        "prioridad": "alta",
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-11-26"
+      },
+      {
+        "id": "T-04",
+        "tarea": "Reclasificar E-006 como dato corporativo E3",
+        "estado": "hecho",
+        "prioridad": "alta",
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-11-26"
+      },
+      {
+        "id": "T-05",
+        "tarea": "Sustituir el Hamiltoniano de juguete por un espacio activo calculado",
+        "estado": "pendiente",
+        "prioridad": "media",
+        "responsable": "",
+        "fecha": ""
+      },
+      {
+        "id": "T-06",
+        "tarea": "Unificar umbrales de ICC, Omega y error CFD",
+        "estado": "pendiente",
+        "prioridad": "media",
+        "responsable": "",
+        "fecha": ""
+      },
+      {
+        "id": "T-07",
+        "tarea": "Verificar financiacion del articulo del laser y analisis FTO",
+        "estado": "pendiente",
+        "prioridad": "media",
+        "responsable": "",
+        "fecha": ""
+      },
+      {
+        "id": "T-08",
+        "tarea": "Confirmar publicacion en el DOUE del Digital Omnibus sobre IA",
+        "estado": "pendiente",
+        "prioridad": "media",
+        "responsable": "",
+        "fecha": ""
+      }
+    ],
+    "riesgos": [
+      {
+        "id": "R-01",
+        "riesgo": "Difusion de cifras con error de cita o de fecha",
+        "mitigacion": "Corregir segun la tabla de verificacion antes de publicar"
+      },
+      {
+        "id": "R-02",
+        "riesgo": "Lectura del codigo como validacion quimica",
+        "mitigacion": "Etiquetar el Hamiltoniano como didactico en codigo y dossier"
+      },
+      {
+        "id": "R-03",
+        "riesgo": "Parametros operativos incorporados sin revision",
+        "mitigacion": "Revision de bioseguridad y comite etico antes de cualquier parametro"
+      }
+    ],
+    "decisiones": [
+      {
+        "fecha": "2026-11-26",
+        "texto": "Propuesta: tratar la revision asistida por IA como borrador, no como auditoria independiente"
+      },
+      {
+        "fecha": "2026-11-26",
+        "texto": "Se aplica la edicion v4.1: autoria de Lazaro Lopez Paz; VERVE-102 como fase 1 (Vafai et al., NEJM 2026;395(7):648-659, PMID 42187087); citas completas del laser y de los BPQDs con contrapunto de seguridad; calendario del Reglamento (UE) 2024/1689 modificado por 2026/1744 (Anexo III desde el 2-12-2027, Anexo I desde el 2-08-2028, art. 50 desde el 2-08-2026); eliminacion de la pauta cuantitativa de colchicina; codigo en code/aurora_quantum_hybrid_v4_1.py con Hamiltoniano didactico H2/STO-3G. Sobre T-04: no se localizo fuente corporativa primaria para la cifra de reduccion de LDL-C durante 18-22 meses en primates, de modo que E-006 permanece retirada en nivel E0; el dato corporativo verificado de STX-1150 sigue en E-002 (fase 1, Form 10-Q)."
+      }
+    ],
+    "proximo_paso": "Ejecutar las suites de code/aurora_quantum_hybrid_v4_1.py, code/carreau_yasuda.py y code/kedem_katchalsky.py, y abordar T-05 a T-08. Para contratacion y revision por pares, ver docs/validacion/."
+  }
+}
