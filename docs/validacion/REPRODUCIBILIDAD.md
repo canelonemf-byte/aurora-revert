@@ -32,7 +32,8 @@ Resultado esperado: `37 passed` sin omisiones ni fallos (código de salida 0). V
 - `carreau_yasuda.py`: 8 tests (límite $\mu(0)$, límite $\mu(\infty)$, monotonía, OSI/TAWSS sintéticos, más vectorial y muestreo no uniforme).
 - `kedem_katchalsky.py`: 4 tests (unidades SI e identidades).
 - `pennes_arrhenius.py`: 8 tests en `tests/test_pennes_arrhenius.py` (constantes de Agah 1994 y rango 66–76 °C, Ω = 0,53 ↔ F = 41,1 %, rechazo de unidades erróneas, Ω isotermo analítico, monotonía, número de perfusión, Pennes estacionario frente a la solución analítica, condición de Robin). Valores de prueba, no propiedades de tejido ni parámetros de láser. Máx. E1.
-- `kedem_katchalsky_tres_poros.py`: 7 tests en `tests/test_kedem_katchalsky_tres_poros.py` (media logarítmica, solutos separados σ_d/σ_f, monotonía en WSS, unidades de L_p y Φ_M1, constantes geométricas de Olgac 2008). LC(MC) sigue PENDIENTE. Máx. E1.
+- `kedem_katchalsky_tres_poros.py`: 9 tests en `tests/test_kedem_katchalsky_tres_poros.py` (media logarítmica, solutos separados σ_d/σ_f, monotonía en WSS, unidades de L_p y Φ_M1, constantes geométricas de Olgac 2008, punto base φ = 6.2e-4 con WSS en Pa y término 0.307 de la eq. 34). Máx. E1.
+- `uq_reologia_h14.py`: tests en `tests/test_uq_reologia_h14.py` (Sobol frente a Ishigami analítico, Poiseuille newtoniano, cotas de τ_w, diferencias Carreau/CY de H-14, reproducibilidad del resultado registrado, LLP sin null y contador de PENDIENTES). Simulación **E2**, semilla 20261201.
 - `tests/test_modulos_code.py` recoge en `pytest` los 22 tests `unittest` de `code/`.
 
 ## Semillas
@@ -46,6 +47,7 @@ Resultado esperado: `37 passed` sin omisiones ni fallos (código de salida 0). V
 | `simulacion_regla_bayesiana_rediseno.py` | `SEMILLA = 20261128` (`np.random.default_rng`), 20 000 réplicas Monte Carlo por diseño y θ | El cálculo principal es exacto (programación dinámica); Monte Carlo solo contrasta |
 | `carreau_yasuda.py` | Sin generador aleatorio | Tests analíticos y series sintéticas deterministas |
 | `kedem_katchalsky.py` | Sin generador aleatorio | Tests analíticos y dimensionales; los números son valores de ejemplo |
+| `uq_reologia_h14.py` | `SEMILLA = 20261201` (`np.random.default_rng`), N base 4096 (20 480 evaluaciones), bootstrap 200 | Sensibilidad de forma reológica; rangos de hipótesis; simulación E2. Registrada en `pruebas.db` |
 
 ## Entorno verificado (`pip freeze`)
 

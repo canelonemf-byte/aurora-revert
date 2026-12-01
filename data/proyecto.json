@@ -173,7 +173,7 @@
       {
         "id": "T-22",
         "tarea": "Cerrar parametros PENDIENTES del MBM (fila Carreau-Yasuda, rho_b, LC(MC), unidad WSS de Olgac 2008, propiedades termicas)",
-        "estado": "pendiente",
+        "estado": "parcial_2026_12_01: cerrados rho_b, LC(MC), unidad WSS, propiedades termicas y perfusion; quedan fila CY y temperatura de Cho y Kensey",
         "prioridad": "media",
         "responsable": "ORACULO MESOSCOPICO",
         "fecha": ""

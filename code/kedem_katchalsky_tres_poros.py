@@ -9,13 +9,17 @@ que genera ΔΠ; σ_f = coeficiente de reflexión (arrastre por solvente) de LDL
 Estado de las constantes:
   - Ec. 23, 24, 28-30 (φ = R²/ξ², L_p,slj = w²/(3 μ_p l_lj), L_p,lj = (A_p/S) L_p,slj,
     A_p/S = 4 w φ / R_cell) y R_cell=15 µm, w=20 nm, l_lj=2 µm: leídas en el texto primario (extracto).
-  - SI(WSS) = 0.380 e^(−0.790 WSS) + 0.225 e^(−0.043 WSS), MC = 0.003797 e^(14.75 SI): solo en
-    secundarias concordantes (Kim y Giddens 2015, DOI 10.1115/1.4028969; arXiv 1409.0653 omite el signo).
-    Unidad de WSS en la eq. 32 de Olgac et al. 2008: PENDIENTE DE VERIFICACIÓN en el texto completo
-    (la editorial APS respondió 403). shape_index() acepta pascales (wss_pa) como convención de
-    interfaz; no se afirma que esa sea la unidad de la correlación original.
-  - LC(MC): DISCREPANCIA entre secundarias (0.307 + 0.805 MC frente a 0.307 + 0.805 MC/0.453):
-    PENDIENTE DE VERIFICACIÓN. Se deja como parámetro obligatorio sin valor por defecto.
+  - Ec. 32-35 verificadas el 01-12-2026 en el texto primario (página del editor APS, leída a través
+    del índice de un buscador porque el acceso directo responde 403):
+      SI = 0.380 e^(−0.790 WSS) + 0.225 e^(−0.043 WSS)   (eq. 32)
+      #MC = 0.003797 e^(14.75 SI), por 0.64 mm²           (eq. 33)
+      #LC = 0.307 + 0.805·#MC, por 0.64 mm²               (eq. 34)
+      φ = #LC·π R_cell² / área unidad                     (eq. 35)
+    La variante «0.805·MC/0.453» de algunas secundarias NO es la eq. 34: el cociente 0.453 solo se usa
+    en el texto para deducir el término constante 0.307 en el punto base.
+  - Unidad de WSS de la eq. 32: Pa. Comprobación de consistencia interna con el propio artículo:
+    con WSS = 1.79 Pa en el punto base, las ec. 32-35 dan φ = 6.24e-4, que coincide con el
+    φ = 6.2e-4 publicado; con dyn/cm² darían 3.5e-4 (ver tests/test_kedem_katchalsky_tres_poros.py).
 """
 from __future__ import annotations
 import math
@@ -24,7 +28,7 @@ import numpy as np
 R_CELL_M = 15e-6        # Olgac 2008 (texto primario, extracto)
 W_LJ_M = 20e-9          # idem
 L_LJ_M = 2e-6           # idem
-A_UNIT_M2 = 0.64e-6     # 0.64 mm², secundarias concordantes
+A_UNIT_M2 = 0.64e-6     # 0.64 mm², Olgac 2008 eq. 33-35 (texto primario)
 
 
 def c_media_log(Cl, Cw):
@@ -54,8 +58,18 @@ def lp_leaky(phi, mu_p):
     return 4 * W_LJ_M / R_CELL_M * np.asarray(phi, float) * W_LJ_M**2 / (3 * mu_p * L_LJ_M)
 
 
-def lp_total(wss_pa, lp_nj, mu_p, lc_de_mc):
-    """L_p(WSS) = L_p,nj + L_p,lj(φ(WSS)). lc_de_mc: función LC(MC) (PENDIENTE: el usuario la fija)."""
+def celulas_leaky(mc):
+    """#LC por 0.64 mm² en función de #MC (Olgac et al. 2008, eq. 34)."""
+    return 0.307 + 0.805 * np.asarray(mc, float)
+
+
+def fraccion_leaky_de_wss(wss_pa):
+    """φ(WSS) con las ec. 32-35 de Olgac et al. 2008 (WSS en Pa)."""
+    return fraccion_leaky(celulas_leaky(celulas_mitoticas(shape_index(wss_pa))))
+
+
+def lp_total(wss_pa, lp_nj, mu_p, lc_de_mc=celulas_leaky):
+    """L_p(WSS) = L_p,nj + L_p,lj(φ(WSS)). Por defecto LC(MC) = eq. 34 de Olgac 2008."""
     phi = fraccion_leaky(lc_de_mc(celulas_mitoticas(shape_index(wss_pa))))
     return lp_nj + lp_leaky(phi, mu_p), phi
 

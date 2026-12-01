@@ -253,7 +253,7 @@
      "magnitud": "Carreau-Yasuda (λ, n, a)",
      "valor": "1.902 s, 0.22, 1.25",
      "fuente": "atribuido a Cho y Kensey 1991",
-     "estado": "PENDIENTE DE VERIFICACIÓN en tabla primaria"
+     "estado": "PENDIENTE DE VERIFICACIÓN en tabla primaria: el índice de un buscador lo atribuye a la tabla 2 sin lectura directa (01-12-2026); efecto acotado en uq_forma_reologica_h14"
     },
     {
      "magnitud": "Arrhenius arteria humana (A, Ea)",
@@ -281,6 +281,34 @@
      "valor": "8.314462618 J/(mol·K)",
      "fuente": "SI 2019 / CODATA",
      "estado": "verificado"
+    },
+    {
+     "magnitud": "ρ_b (sangre total, 37 °C)",
+     "valor": "1050.6 kg/m³ (IC95 % 1047.5–1053.7)",
+     "fuente": "Trudnowski RJ, Rico RC. Clin Chem 1974;20(5):615-616 (resumen primario)",
+     "doi": "10.1093/clinchem/20.5.615",
+     "estado": "verificado 01-12-2026; el 1060 del dossier queda fuera del IC95 %"
+    },
+    {
+     "magnitud": "Pared vascular: k_t, ρ_t, c_t, perfusión, agua",
+     "valor": "0.462 W/(m·K); 1101.5 kg/m³; 3306 J/(kg·K); 150 ml/(min·kg) ≈ 2.75e-3 s^-1; 71.975 %",
+     "fuente": "IT'IS Foundation, Tissue Properties Database V5.0 (Blood Vessel Wall)",
+     "doi": "10.13099/VIP21000-05-0",
+     "estado": "verificado 01-12-2026 (base compilada; sin dependencia térmica)"
+    },
+    {
+     "magnitud": "μ_a del agua a 1470 nm",
+     "valor": "2481.5 m^-1 (Segelstein 1981: ≈ 2897)",
+     "fuente": "Hale GM, Querry MR. Appl Opt 1973;12:555-563",
+     "doi": "10.1364/AO.12.000555",
+     "estado": "verificado 01-12-2026 (tabla OMLC)"
+    },
+    {
+     "magnitud": "Olgac 2008 ec. 32-35 (SI, #MC, #LC, φ) y unidad de WSS",
+     "valor": "SI = 0.380e^(−0.790 WSS) + 0.225e^(−0.043 WSS); #MC = 0.003797e^(14.75 SI); #LC = 0.307 + 0.805·#MC; WSS en Pa",
+     "fuente": "Olgac U, Kurtcuoglu V, Poulikakos D. Am J Physiol Heart Circ Physiol 2008;294:H909-H919 (texto primario vía índice de buscador)",
+     "doi": "10.1152/ajpheart.01082.2007",
+     "estado": "verificado 01-12-2026; unidad Pa por consistencia interna (φ = 6.24e-4 frente a 6.2e-4 publicado a 1.79 Pa)"
     }
    ],
    "referencias_metodo": [
@@ -297,18 +325,23 @@
     "Brookshier y Tarbell 1993 (análogo xantana/glicerina), DOI 10.3233/bir-1993-30202",
     "Gijsen et al. 1999, DOI 10.1016/S0021-9290(99)00015-9",
     "ASME V&V 40-2018 (norma, sin DOI)",
-    "ASME V&V 20-2009 (norma, sin DOI)"
+    "ASME V&V 20-2009 (norma, sin DOI)",
+    "Saltelli et al. 2010, DOI 10.1016/j.cpc.2009.09.018",
+    "Jansen 1999, DOI 10.1016/S0010-4655(98)00154-4",
+    "Ishigami y Homma 1990, DOI 10.1109/ISUMA.1990.151285",
+    "Tanaka et al. 2001 (densidad del agua), DOI 10.1088/0026-1394/38/4/3"
    ],
    "pendiente_de_verificacion": [
-    "Densidad ρ_b = 1060 kg/m³ (fuente)",
     "Umbral OSI > 0.25 (fuente)",
-    "Fila CY de Cho y Kensey 1991 en la tabla primaria",
-    "Propiedades térmicas de la pared arterial y perfusión",
-    "Modelo óptico μ_a, μ_s' a 1470 nm",
+    "Fila CY de Cho y Kensey 1991: lectura directa de la tabla 2",
+    "Temperatura de los datos de Cho y Kensey 1991 (refs. 11-18)",
+    "h_lumen (depende del flujo)",
+    "μ_s' y μ_a medidos de pared arterial a 1470 nm",
     "Justificación de los 150 µm",
     "Estequiometría y consumo de MnO2 con H2O2",
     "k_cat(pH), K_m, Φ_M1",
-    "Leyes L_p(TAWSS), P_e(TAWSS)",
+    "L_p,nj, σ_d, σ_f, P_e y μ_p con fuente primaria",
+    "Aplicabilidad de Pennes a la media",
     "Recetas de fantoma (PVA/agar, xantana)"
    ],
    "hallazgos": [
@@ -408,7 +441,8 @@
      "gravedad": "info",
      "archivo": "docs/AURORA-REVERT_v4.1.md:309, :348",
      "hallazgo": "La incertidumbre de forma de modelo Carreau frente a CY (mismos μ0 y μ∞) va de -8.1 % a +6.0 % entre 0.1 y 1000 s^-1. La UQ de :348 solo incluye μ0.",
-     "correccion": "Añadir la forma reológica (λ, n, a) a la UQ."
+     "correccion": "Añadir la forma reológica (λ, n, a) a la UQ.",
+     "resolucion_2026_12_01": "UQ de forma (λ, n, a) añadida como análisis de sensibilidad E2 (code/uq_reologia_h14.py, semilla 20261201); ver uq_forma_reologica_h14. Queda propagarla a la CFD real."
     },
     {
      "id": "H-15",
@@ -429,14 +463,16 @@
      "gravedad": "media",
      "archivo": "docs/AURORA-REVERT_v4.1.md:316-324",
      "hallazgo": "Olgac 2008 (L_p, P_e en función de WSS por el modelo de tres poros): la ecuación LC(MC) difiere entre fuentes secundarias (0.307 + 0.805 MC frente a 0.307 + 0.805 MC/0.453); los coeficientes de SI(WSS) solo están en secundarias.",
-     "correccion": "Implementar la forma con LC(MC) como entrada obligatoria; PENDIENTE hasta leer la primaria."
+     "correccion": "Implementar la forma con LC(MC) como entrada obligatoria; PENDIENTE hasta leer la primaria.",
+     "resolucion_2026_12_01": "Ec. 32-35 leídas en el texto primario: #LC = 0.307 + 0.805·#MC; la variante /0.453 no es la eq. 34. WSS en Pa por consistencia con el φ publicado. Código y tests actualizados."
     },
     {
      "id": "H-18",
      "gravedad": "baja",
      "archivo": "docs/AURORA-REVERT_v4.1.md:305",
      "hallazgo": "ρ_b = 1060 kg/m³ en el extremo alto del rango secundario de 1055–1060 a 37 °C; la primaria candidata (Trudnowski y Rico 1974) no se pudo leer. Para OSI > 0.25 no hay fuente, y la revisión de Peiffer et al. 2013 no avala un corte fijo.",
-     "correccion": "Marcar PENDIENTE y hacer un análisis de sensibilidad del umbral de OSI."
+     "correccion": "Marcar PENDIENTE y hacer un análisis de sensibilidad del umbral de OSI.",
+     "resolucion_2026_12_01": "ρ_b cerrado: 1050.6 kg/m³ (IC95 % 1047.5–1053.7; Trudnowski y Rico 1974). El 1060 queda fuera del IC95 %. OSI > 0.25 sigue sin fuente (E0)."
     },
     {
      "id": "H-19",
@@ -475,8 +511,8 @@
     },
     {
      "componente": "L_p(TAWSS), P_e(TAWSS), σ_d, σ_f (valores y leyes)",
-     "nivel": "E0",
-     "motivo": "Forma funcional candidata (Olgac 2008, tres poros) identificada; constantes de SI, MC y LC sin cotejo primario y con discrepancia en LC"
+     "nivel": "E1 (φ(WSS)) / E0 (L_p,nj, σ_d, σ_f, P_e)",
+     "motivo": "Ec. 32-35 de Olgac 2008 verificadas en la primaria (01-12-2026); constantes de L_p,nj, σ y P_e siguen sin cotejo primario"
     },
     {
      "componente": "Michaelis-Menten ROS/MnO2",
@@ -490,8 +526,8 @@
     },
     {
      "componente": "Propiedades térmicas, perfusión y Q_láser",
-     "nivel": "E0",
-     "motivo": "PENDIENTE DE VERIFICACIÓN"
+     "nivel": "E1 (k, ρ, c, ω de pared genérica) / E0 (Q_láser, μ_s')",
+     "motivo": "IT'IS V5.0 verificado; sin dependencia térmica ni medida óptica de pared a 1470 nm"
     },
     {
      "componente": "Integral de Arrhenius Ω con A y Ea de Agah 1994",
@@ -531,6 +567,106 @@
     "verificacion": "verificacion/",
     "parche": "mbm_correcciones_propuestas.patch",
     "salida_tests": "salida_tests.txt"
+   },
+   "uq_forma_reologica_h14": {
+    "nivel_e": "E2_simulacion_numerica_propia",
+    "nivel_e_fisica": "E1",
+    "script": "code/uq_reologia_h14.py",
+    "semilla": 20261201,
+    "datos": "data/uq_reologia_h14_llp.json; data/uq_reologia_h14_resultados.csv",
+    "sha256_csv": "cc4a21a28e65ab9fdf485afe779da384f68694a623da871da218c0c71481630d",
+    "metodo": "Sobol S1 (Saltelli 2010, DOI 10.1016/j.cpc.2009.09.018) y ST (Jansen 1999, DOI 10.1016/S0010-4655(98)00154-4); N base 4096; 20480 evaluaciones; bootstrap 200; verificado con Ishigami",
+    "rangos_hipotesis": {
+     "lam": [
+      1.902,
+      3.313
+     ],
+     "n": [
+      0.22,
+      0.3568
+     ],
+     "a": [
+      1.25,
+      2.0
+     ]
+    },
+    "banda_95_rel_carreau_pct": {
+     "mu_mpa_s_gamma_0.1": [
+      -6.574,
+      1.485
+     ],
+     "mu_mpa_s_gamma_1": [
+      -13.276,
+      21.902
+     ],
+     "mu_mpa_s_gamma_10": [
+      -20.244,
+      18.07
+     ],
+     "mu_mpa_s_gamma_100": [
+      -13.272,
+      6.679
+     ],
+     "mu_mpa_s_gamma_1000": [
+      -4.782,
+      1.696
+     ],
+     "tau_w_pa_gamman_10": [
+      -19.873,
+      18.912
+     ],
+     "tau_w_pa_gamman_100": [
+      -14.338,
+      7.659
+     ],
+     "tau_w_pa_gamman_1000": [
+      -5.475,
+      2.035
+     ]
+    },
+    "s1": {
+     "mu_mpa_s_gamma_0.1": {
+      "lam": 0.2291,
+      "n": 0.0175,
+      "a": 0.7091
+     },
+     "mu_mpa_s_gamma_1": {
+      "lam": 0.7653,
+      "n": 0.1708,
+      "a": 0.0691
+     },
+     "mu_mpa_s_gamma_10": {
+      "lam": 0.4483,
+      "n": 0.5771,
+      "a": 0.0
+     },
+     "mu_mpa_s_gamma_100": {
+      "lam": 0.2255,
+      "n": 0.7983,
+      "a": -0.0
+     },
+     "mu_mpa_s_gamma_1000": {
+      "lam": 0.1312,
+      "n": 0.89,
+      "a": -0.0
+     },
+     "tau_w_pa_gamman_10": {
+      "lam": 0.4821,
+      "n": 0.5427,
+      "a": 0.0003
+     },
+     "tau_w_pa_gamman_100": {
+      "lam": 0.2444,
+      "n": 0.7799,
+      "a": -0.0
+     },
+     "tau_w_pa_gamman_1000": {
+      "lam": 0.1398,
+      "n": 0.8817,
+      "a": -0.0
+     }
+    },
+    "lectura": "La banda de forma reológica es mayor a cizalla intermedia (≈ −20 % a +18 % en μ a 10 s^-1 y en τ_w con 4Q/(πR³) = 10 s^-1) que a cizalla alta (≈ −5 % a +2 % a 1000 s^-1). n domina por encima de 10 s^-1; λ a 1 s^-1; a solo pesa a 0.1 s^-1. Rangos de hipótesis (envolvente entre los ajustes Carreau y CY atribuido), no incertidumbre publicada; Poiseuille estacionario sintético, no estenosis."
    }
   },
   "tareas": [
@@ -640,8 +776,12 @@
    {
     "fecha": "2026-12-01",
     "texto": "Tests de pennes_arrhenius.py y kedem_katchalsky_tres_poros.py incorporados en tests/ (adaptados de test_mbm_ampliacion.py). mbm_core.py y test_mbm.py quedan fuera del repo: son la suite compañera de la revisión."
+   },
+   {
+    "fecha": "2026-12-01",
+    "texto": "Segunda pasada: se cierran ρ_b, propiedades térmicas y perfusión de pared, ec. 32-35 y unidad de WSS de Olgac 2008; H-14 se cubre con una UQ E2 (semilla 20261201). La fila CY y la temperatura de Cho y Kensey siguen PENDIENTES."
    }
   ],
-  "proximo_paso": "Integrado en el repositorio v4.1 (commit local del 01-12-2026, sin versión nueva). Queda cerrar los PENDIENTES de la tabla de parámetros y la UQ de la forma reológica (H-14)."
+  "proximo_paso": "Leer la tabla 2 primaria de Cho y Kensey; propagar la UQ H-14 a la CFD real; justificar OSI y los 150 µm."
  }
 }

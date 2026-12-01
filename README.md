@@ -20,10 +20,11 @@ Este repositorio es una **propuesta de investigación**. No constituye un protoc
 | `docs/verificacion_2026-11-28.md` | Verificación de fuentes y propuestas de mejora del 28-11-2026 | [CC BY 4.0](LICENSE-docs) |
 | `code/carreau_yasuda.py` | Viscosidad Carreau-Yasuda y métricas TAWSS/OSI | [MIT](LICENSE) |
 | `code/kedem_katchalsky.py` | Identidades y unidades SI de Kedem-Katchalsky | [MIT](LICENSE) |
-| `code/kedem_katchalsky_tres_poros.py` | Modelo de tres poros (Olgac 2008); LC(MC) y unidad de WSS pendientes | [MIT](LICENSE) |
+| `code/kedem_katchalsky_tres_poros.py` | Modelo de tres poros (Olgac 2008, ec. 32–35 verificadas; WSS en Pa) | [MIT](LICENSE) |
+| `code/uq_reologia_h14.py` | UQ de la forma reológica (λ, n, a), índices de Sobol; simulación E2, semilla 20261201 | [MIT](LICENSE) |
 | `code/pennes_arrhenius.py` | Pennes 1D + Arrhenius con control dimensional (pint); máx. E1; sin parámetros de láser | [MIT](LICENSE) |
 | `code/requirements.txt` | Dependencias de Python (`numpy`, `qiskit`, `pint`, `scipy`, `pyscf`, `pytest`) | — |
-| `tests/` | Suite `pytest` completa: recoge los tests `unittest` de `code/` y añade los de `pennes_arrhenius.py` y `kedem_katchalsky_tres_poros.py` | [MIT](LICENSE) |
+| `tests/` | Suite `pytest` completa: recoge los tests `unittest` de `code/` y añade los de `pennes_arrhenius.py`, `kedem_katchalsky_tres_poros.py` y `uq_reologia_h14.py` | [MIT](LICENSE) |
 | `docs/mbm_ecuaciones.md` | Ecuaciones, unidades, validez y VVUQ del motor biofísico (revisión de ORÁCULO MESOSCÓPICO); máx. E1 | [CC BY 4.0](LICENSE-docs) |
 | `data/parametros_mbm_llp.json` | Tabla de 38 parámetros del motor biofísico con fuente o PENDIENTE (21 sin número) | [CC BY 4.0](LICENSE-docs) |
 | `data/mbm_vvuq_llp.json` | Hallazgos VVUQ H-01 a H-19 y su resolución | [CC BY 4.0](LICENSE-docs) |

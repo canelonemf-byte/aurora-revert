@@ -15,9 +15,9 @@ $$\dot\gamma=\sqrt{2\,\mathbf D:\mathbf D}\;[\text{s}^{-1}],\qquad \mu_{\text{ef
 
 - **Límites verificados:** $\mu(0)=\mu_0$; $\mu(\infty)=\mu_\infty$; con $n=1$ el fluido es newtoniano; $\mu$ es monótona decreciente si $n<1$; $\dot\gamma=|G|$ en cizalla simple (sympy).
 - **Parámetros de Carreau ($a=2$):** $\mu_0=0.056$ Pa·s, $\mu_\infty=0.00345$ Pa·s, $\lambda=3.313$ s y $n=0.3568$, de Cho y Kensey 1991 (DOI 10.3233/bir-1991-283-415). El extracto del texto primario confirma $\mu_0=0.56$ P y $\mu_\infty=0.0345$ P (constante por encima de 200 s⁻¹) y datos de sangre total con hematocrito del **33–45 %**. La **temperatura** de los datos no aparece en el extracto (PENDIENTE). Las filas de $\lambda$ y $n$ se leyeron en fuentes secundarias que concuerdan entre sí.
-- **Ajuste de Carreau-Yasuda (1.902 s, 0.22, 1.25):** atribuido a Cho y Kensey, pero esa fila no aparece en el extracto primario, así que queda **PENDIENTE**.
-- **Incertidumbre de la forma del modelo:** entre Carreau y CY hay de −8.1 % a +6.0 % para $\dot\gamma\in[0.1,1000]$ s⁻¹. Hay que incluirla en la UQ.
-- **Validez:** modelo inelástico (sin viscoelasticidad, tixotropía ni tensión de fluencia) válido en el rango de hematocrito de los datos. $\rho_b$: PENDIENTE (el dossier usa 1060 kg/m³, en el extremo alto del rango secundario de 1055–1060 a 37 °C).
+- **Ajuste de Carreau-Yasuda (1.902 s, 0.22, 1.25):** atribuido a Cho y Kensey (tabla 2). El 01-12-2026 el índice de un buscador lo situaba en la tabla 2 de una copia del texto primario, pero la tabla no se pudo leer de forma directa, así que sigue **PENDIENTE**.
+- **Incertidumbre de la forma del modelo:** entre Carreau y CY hay de −8.1 % a +6.0 % para $\dot\gamma\in[0.1,1000]$ s⁻¹. Incluida en la UQ el 01-12-2026: `code/uq_reologia_h14.py` (Sobol, semilla 20261201, simulación E2); banda del 95 % frente a Carreau de ≈ −20 % a +18 % a 10 s⁻¹ y de ≈ −5 % a +2 % a 1000 s⁻¹, con $n$ como parámetro dominante por encima de 10 s⁻¹.
+- **Validez:** modelo inelástico (sin viscoelasticidad, tixotropía ni tensión de fluencia) válido en el rango de hematocrito de los datos. $\rho_b=1050.6$ kg/m³ a 37 °C (IC95 % 1047.5–1053.7; Trudnowski y Rico 1974, DOI 10.1093/clinchem/20.5.615); el 1060 anterior queda fuera del intervalo.
 
 ## B. Métricas parietales TAWSS y OSI
 
@@ -45,8 +45,8 @@ $$L_p=L_{p,nj}+L_{p,lj},\qquad L_{p,lj}=\frac{A_p}{S}\,\frac{w^2}{3\mu_p\,l_{lj}
 $$\phi=\frac{\text{LC}\,\pi R_{\text{cell}}^2}{A_{\text{unit}}},\quad \text{LC}=f(\text{MC}),\quad \text{MC}=c\,e^{d\,\text{SI}},\quad \text{SI}=a_1e^{-b_1\text{WSS}}+a_2e^{-b_2\text{WSS}}$$
 
   - Leído en el texto primario (extracto): ecuaciones 23, 24 y 28–30, y $R_{\text{cell}}=15$ µm, $w=20$ nm, $l_{lj}=2$ µm.
-  - Solo en secundarias: los coeficientes de SI y MC.
-  - **Discrepancia en $\text{LC}(\text{MC})$** entre secundarias, así que queda **PENDIENTE**.
+  - Leído en el texto primario el 01-12-2026 (página del editor, vía índice de buscador): ec. 32–35, $\text{SI}=0.380e^{-0.790\,\text{WSS}}+0.225e^{-0.043\,\text{WSS}}$, $\text{MC}=0.003797e^{14.75\,\text{SI}}$, $\text{LC}=0.307+0.805\,\text{MC}$ (por 0.64 mm²). La variante con $/0.453$ de algunas secundarias no es la eq. 34.
+  - WSS en **Pa**: con 1.79 Pa las ec. 32–35 dan $\phi=6.24\cdot10^{-4}$, igual al $6.2\cdot10^{-4}$ publicado (con dyn/cm² saldría $3.5\cdot10^{-4}$).
   - $L_{p,nj}$, $\sigma$, $P_e$ y $\mu_p$: PENDIENTE.
   - Implementación: `code/kedem_katchalsky_tres_poros.py` (tests en `tests/test_kedem_katchalsky_tres_poros.py`).
 
@@ -126,10 +126,12 @@ Es solo una comparativa opcional: **el MBM no depende de ella**. Todo el MBM y e
 | TAWSS < 0.4 Pa | E1 |
 | OSI > 0.25 | E0 |
 | Estructura de KK | E1 |
-| L_p y P_e en función de TAWSS (Olgac) y σ | E0 |
+| φ(WSS) de Olgac (ec. 32–35) | E1 |
+| L_p,nj, P_e y σ | E0 |
 | Michaelis-Menten ROS/MnO₂ | E0 |
 | Pennes 1D (solver) | E1 |
-| Propiedades térmicas, perfusión y Q_láser | E0 |
+| Propiedades térmicas y perfusión de pared (IT'IS V5.0) | E1 |
+| Q_láser y μ_s' a 1470 nm | E0 |
 | Ω con A y Ea de Agah 1994 | E1 |
 | Ω = 0.53 y > 150 µm en arteria | E0 |
 | Umbrales internos de VVUQ | E0 |

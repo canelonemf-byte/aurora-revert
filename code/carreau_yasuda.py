@@ -8,9 +8,10 @@ parietales TAWSS/OSI descritas en el dossier AURORA-REVERT v4.1.
 
 Parámetros de viscosidad (Cho y Kensey, 1991, Biorheology 28:241-262,
 DOI 10.3233/bir-1991-283-415): corresponden al modelo de Carreau, caso
-particular de Carreau-Yasuda con a = 2. El mismo trabajo reporta un ajuste
-Carreau-Yasuda con λ = 1.902 s, n = 0.22 y a = 1.25; aquí se emplean los
-parámetros de Carreau citados en el dossier.
+particular de Carreau-Yasuda con a = 2. Al mismo trabajo se le atribuye un ajuste
+Carreau-Yasuda con λ = 1.902 s, n = 0.22 y a = 1.25 (PENDIENTE DE VERIFICACIÓN
+en la tabla 2 primaria); aquí se emplean los parámetros de Carreau citados en el
+dossier. La incertidumbre de forma (H-14) está en code/uq_reologia_h14.py.
 
 Las series temporales de esfuerzo cortante son sintéticas y se etiquetan
 como ejemplo: no son registros clínicos ni predicciones de un paciente.

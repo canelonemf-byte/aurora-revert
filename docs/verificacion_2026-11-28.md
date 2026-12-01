@@ -62,13 +62,13 @@ Corrección propuesta para la v4.0 (en Drive y en el PDF): sustituir «Davletov 
 
 | Modelo | Unidades | Parámetros y fuente | Nivel | Observaciones |
 | :--- | :--- | :--- | :--- | :--- |
-| Carreau-Yasuda | Correctas (Pa·s, s, s⁻¹); 8 tests superados | Cho y Kensey 1991 (DOI confirmado). μ0 = 0,056 y μ∞ = 0,00345 Pa·s leídos en el texto primario (hematocrito 33–45 %); λ = 3,313 s y n = 0,3568 solo en secundarias concordantes. Fila Carreau-Yasuda (1,902 s; 0,22; 1,25) y temperatura de los datos: PENDIENTE DE VERIFICACIÓN | E1 | Con a = 2 es el modelo de Carreau. La diferencia Carreau frente a Carreau-Yasuda (−8,1 % a +6,0 %) entra en la UQ |
-| Kedem-Katchalsky (tres poros) | Correctas; 4 + 7 tests superados | σ_d (proteínas) y σ_f (LDL) separados; C̄ como media logarítmica. Olgac et al. 2008 (DOI confirmado) para L_p y P_e en función de TAWSS. LC(MC) discrepante entre secundarias y unidad de WSS de la eq. 32: PENDIENTE DE VERIFICACIÓN | E1 | `code/kedem_katchalsky_tres_poros.py`; LC(MC) es una entrada obligatoria sin valor por defecto |
-| Arrhenius (Ω) + Pennes | Correctas y comprobadas con pint; 8 tests superados | A = 5,6·10⁶³ s⁻¹ y E_a = 430 kJ/mol de Agah et al. 1994 (DOI 10.1002/lsm.1900150205, confirmado), calibrados entre 66 y 76 °C (fuera de ese rango es extrapolación). Pennes 1948 (DOI confirmado). Propiedades térmicas de pared, perfusión y parámetros ópticos: PENDIENTE | E1 (modelo) / **E0** (umbral Ω = 0,53 y profundidad > 150 µm para arteria) | Ω = 0,53 viene de quemaduras de piel (Henriques y Moritz 1947) y equivale a F = 41,1 %; es una referencia, no un límite de necrosis. Los > 150 µm no tienen fuente |
+| Carreau-Yasuda | Correctas (Pa·s, s, s⁻¹); 8 tests superados | Cho y Kensey 1991 (DOI confirmado). μ0 = 0,056 y μ∞ = 0,00345 Pa·s leídos en el texto primario (hematocrito 33–45 %); λ = 3,313 s y n = 0,3568 solo en secundarias concordantes. Fila Carreau-Yasuda (1,902 s; 0,22; 1,25) y temperatura de los datos: PENDIENTE DE VERIFICACIÓN (ver § 9) | E1 | Con a = 2 es el modelo de Carreau. La incertidumbre de forma ya está en la UQ (§ 9, E2) |
+| Kedem-Katchalsky (tres poros) | Correctas; 4 + 7 tests superados | σ_d (proteínas) y σ_f (LDL) separados; C̄ como media logarítmica. Olgac et al. 2008 (DOI confirmado) para L_p y P_e en función de TAWSS. Ec. 32–35 verificadas el 01-12-2026: LC = 0,307 + 0,805·MC y WSS en Pa (§ 9) | E1 | `code/kedem_katchalsky_tres_poros.py`; LC(MC) de la eq. 34 por defecto |
+| Arrhenius (Ω) + Pennes | Correctas y comprobadas con pint; 8 tests superados | A = 5,6·10⁶³ s⁻¹ y E_a = 430 kJ/mol de Agah et al. 1994 (DOI 10.1002/lsm.1900150205, confirmado), calibrados entre 66 y 76 °C (fuera de ese rango es extrapolación). Pennes 1948 (DOI confirmado). Propiedades térmicas y perfusión de pared: IT'IS V5.0 (§ 9); μ_s' a 1470 nm: PENDIENTE | E1 (modelo) / **E0** (umbral Ω = 0,53 y profundidad > 150 µm para arteria) | Ω = 0,53 viene de quemaduras de piel (Henriques y Moritz 1947) y equivale a F = 41,1 %; es una referencia, no un límite de necrosis. Los > 150 µm no tienen fuente |
 | Michaelis-Menten (ROS) | Incompleto: faltan las unidades de Φ_M1 | Sin fuente | E0–E1 | k_end·Φ_M1 debe expresarse en mol·m⁻³·s⁻¹ |
 
 - Se añadió la fuente del umbral TAWSS < 0,4 Pa: Malek et al., *JAMA* 1999 (PMID 10591386), confirmada en el resumen de PubMed.
-- Umbral OSI > 0,25: sin fuente (Peiffer et al. 2013 no respalda un corte único): **E0**. ρ_b = 1060 kg/m³: extremo alto de 1055–1060 a 37 °C según una secundaria; el original de Trudnowski y Rico 1974 no se pudo leer: PENDIENTE DE VERIFICACIÓN.
+- Umbral OSI > 0,25: sin fuente (Peiffer et al. 2013 no respalda un corte único): **E0**. ρ_b: cerrado el 01-12-2026 en 1050,6 kg/m³ (§ 9); el 1060 queda fuera del IC95 % de la primaria.
 - Φ_M1 es coherente si se expresa en células·m⁻³ con k_end en mol·célula⁻¹·s⁻¹ (test dimensional en `tests/`).
 - Revisión completa de ORÁCULO MESOSCÓPICO integrada: `data/parametros_mbm_llp.json` (38 parámetros, 21 PENDIENTES sin número), `data/mbm_vvuq_llp.json` (hallazgos H-01 a H-19) y `docs/mbm_ecuaciones.md`.
 
@@ -91,6 +91,7 @@ Corrección propuesta para la v4.0 (en Drive y en el PDF): sustituir «Davletov 
 - 01-12-2026: suite completa con `pytest tests/` en `.venv` reconstruido desde `code/requirements.txt` (Python 3.13.5; qiskit 2.6.2, pyscf 2.15.1, pint 0.26.2, scipy 1.18.1): **37 superados, 0 omitidos, 0 fallos**. Incluye los 22 tests `unittest` de `code/` (con el VQE DIDÁCTICO y el test de procedencia con PySCF) y 15 tests nuevos de `pennes_arrhenius.py` y `kedem_katchalsky_tres_poros.py`.
 - `pip-audit` 2.10.1: sin vulnerabilidades conocidas (entorno completo y `code/requirements.txt`).
 - Corridas registradas en `pruebas.db` de AGs-Core (tipo software, E2).
+- 01-12-2026, segunda pasada (§ 9): `pytest tests/` con **49 superados, 1 deseleccionado y 0 fallos**. Se deseleccionó solo el VQE de semilla 42 (`test_vqe_toy_converge_al_exacto`), porque su módulo no cambió desde la corrida anterior de hoy. `pip-audit` 2.10.1: sin vulnerabilidades conocidas. Se consultó `consultar_antes_de_correr` antes de cada corrida y quedaron registradas en `pruebas.db`.
 
 ## 8. Integración del 01-12-2026
 
@@ -99,3 +100,36 @@ Corrección propuesta para la v4.0 (en Drive y en el PDF): sustituir «Davletov 
 - **Aviso sobre Zenodo.** El DOI `10.5281/zenodo.24564988` que citan el README y `CITATION.cff` resuelve ahora a una lápida de Zenodo: el registro se eliminó el 29-11-2026 a las 20:12 (Europe/Madrid), según la API de Zenodo, por la cuenta de usuario 1600209. No se ha cambiado la cita; decide el responsable (nuevo depósito o retirada del DOI).
 - **Plan VQE de catálisis** de ORDENADOR HÍBRIDO integrado solo como plan (E1, no ejecutado). No se renombra nada a v4.2 ni se crean versiones nuevas.
 - **Correcciones para la v4.0 de Drive** («Davletov» y «agosto de 2026»): `docs/correcciones_drive_v4_0.md`. Drive no se ha tocado.
+
+## 9. Cierre de pendientes del MBM (01-12-2026, segunda pasada)
+
+Fuentes buscadas en PubMed, Crossref, DataCite, Europe PMC y textos abiertos. Todos los DOI citados abajo resuelven. No se copia texto de las fuentes: se citan.
+
+| Parámetro | Resultado | Fuente | Nivel |
+| :--- | :--- | :--- | :--- |
+| ρ_b (sangre total, 37 °C) | **1050,6 kg/m³**, IC95 % 1047,5–1053,7. Se obtiene de la densidad relativa 1,0506, referida al agua a 4 °C (999,975 kg/m³). El 1060 anterior queda **fuera** del IC95 % | Trudnowski y Rico, *Clin Chem* 1974 (DOI 10.1093/clinchem/20.5.615, resumen primario); Tanaka et al. 2001 (DOI 10.1088/0026-1394/38/4/3). Concordante con IT'IS V5.0, Blood: 1049,75 ± 19,2 (n = 584) | E1 |
+| k_t, ρ_t, c_t de pared | 0,462 ± 0,016 W/(m·K); 1101,5 ± 53,3 kg/m³; 3306 ± 158 J/(kg·K) | IT'IS Tissue Properties Database V5.0, «Blood Vessel Wall» (DOI 10.13099/VIP21000-05-0) | E1 (base compilada; sin dependencia térmica) |
+| ω_b de pared | 150 ml/(min·kg) ≈ 2,75·10⁻³ s⁻¹ (conversión propia con ρ_t). Es pared vascular genérica, no la media, y viene de un solo estudio | IT'IS V5.0 | E1 (aplicabilidad de Pennes a la media: PENDIENTE) |
+| μ_a a 1470 nm | Agua: 2481,5 m⁻¹ (Hale y Querry, interpolado); Segelstein da ≈ 2897. Pared, solo por el agua (71,975 %): **estimación** de 1786 a 2085 m⁻¹, no medida | Hale y Querry 1973 (DOI 10.1364/AO.12.000555); IT'IS V5.0 (agua) | E1 (estimación) |
+| μ_s' a 1470 nm | Sin medida localizada: la compilación de aorta de OMLC llega hasta 1320 nm | — | PENDIENTE |
+| Olgac 2008, ec. 32–34 | SI = 0,380 e^(−0,790·WSS) + 0,225 e^(−0,043·WSS); MC = 0,003797 e^(14,75·SI); **LC = 0,307 + 0,805·MC** (por 0,64 mm²). La variante «/0,453» no es la eq. 34: el texto usa 0,453 solo para deducir el 0,307 | Texto primario en la página del editor (DOI 10.1152/ajpheart.01082.2007), leído a través del índice de un buscador porque el acceso directo responde 403 | E1 |
+| Unidad de WSS de la eq. 32 | **Pa**. Con 1,79 Pa en el punto base, las ec. 32–35 dan φ = 6,24·10⁻⁴, igual al 6,2·10⁻⁴ publicado; con dyn/cm² saldría 3,5·10⁻⁴ | Consistencia interna con Olgac 2008; test nuevo | E1 |
+| Fila Carreau-Yasuda de Cho y Kensey | El índice de un buscador la sitúa en la tabla 2 de una copia del texto primario, pero no se pudo leer directamente (IOS Press/SAGE de pago; la copia no es accesible desde la caja) | DOI 10.3233/bir-1991-283-415 | **PENDIENTE** (sin número) |
+| Temperatura de Cho y Kensey | El extracto primario no la indica: la Fig. 1 compila ocho trabajos (refs. 11–18) | ídem | **PENDIENTE** |
+
+**UQ de la forma reológica (H-14). Simulación E2: la física sigue en E1.** Script: `code/uq_reologia_h14.py`, con semilla registrada 20261201. Usa índices de Sobol (Saltelli 2010, DOI 10.1016/j.cpc.2009.09.018; Jansen 1999, DOI 10.1016/S0010-4655(98)00154-4), verificados contra la función de Ishigami. La corrida tiene N base 4096 (20 480 evaluaciones) y bootstrap de 200. μ0 y μ∞ quedan fijos. λ, n y a son uniformes en la envolvente entre Carreau y el CY atribuido. Esos rangos son una **hipótesis de exploración**, no una incertidumbre publicada. Resultados en `data/uq_reologia_h14_llp.json` y `data/uq_reologia_h14_resultados.csv`.
+
+| Magnitud | Banda del 95 % frente a Carreau | S1 dominante |
+| :--- | :--- | :--- |
+| μ a 0,1 s⁻¹ | −6,6 % a +1,5 % | a (0,71) |
+| μ a 1 s⁻¹ | −13,3 % a +21,9 % | λ (0,77) |
+| μ a 10 s⁻¹ | −20,2 % a +18,1 % | n (0,58); λ (0,45) |
+| μ a 100 s⁻¹ | −13,3 % a +6,7 % | n (0,80) |
+| μ a 1000 s⁻¹ | −4,8 % a +1,7 % | n (0,89) |
+| τ_w de Poiseuille sintético (R = 1,5 mm), con 4Q/(πR³) = 10 / 100 / 1000 s⁻¹ | −19,9 a +18,9 % / −14,3 a +7,7 % / −5,5 a +2,1 % | n (0,54 / 0,78 / 0,88) |
+
+Lectura: la elección de forma pesa sobre todo a cizalla baja e intermedia, que es justo la zona de recirculación donde se evalúa TAWSS < 0,4 Pa. Antes de fijar la forma conviene leer la tabla 2 primaria y propagar esta UQ a la CFD real (MBM-T04). El ejemplo de Poiseuille es estacionario y sintético: no representa una estenosis ni un flujo pulsátil.
+
+**Siguen PENDIENTES**, sin número: fila CY y temperatura de Cho y Kensey; OSI > 0,25; > 150 µm; μ_s' y μ_a medidos de pared a 1470 nm; h_lumen, que depende del flujo; L_p,nj, σ_d, σ_f, P_e y μ_p; parámetros de MnO₂ (k_cat, K_m, Ea,cat); Φ_M1/k_end; umbrales internos de VVUQ. La tabla de parámetros pasa de 21 a **15 PENDIENTES** sobre 41 (`data/parametros_mbm_llp.json`).
+
+Ficheros actualizados en sitio, sin `.bak`: `data/parametros_mbm_llp.json`, `data/mbm_vvuq_llp.json` (H-14, H-17 y H-18 resueltos), `code/kedem_katchalsky_tres_poros.py`, `code/carreau_yasuda.py` (redacción de la atribución CY), `docs/AURORA-REVERT_v4.1.md` (ρ_b y pendientes), `docs/mbm_ecuaciones.md`, `docs/validacion/GUIA_REVISORES.md`, `docs/validacion/REPRODUCIBILIDAD.md`, README y `data/proyecto.json`. Ficheros nuevos: `code/uq_reologia_h14.py`, `tests/test_uq_reologia_h14.py` y los dos ficheros de datos de la UQ.

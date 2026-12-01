@@ -1,0 +1,301 @@
+{
+ "meta": {
+  "id": "aurora-revert-uq-reologia-h14",
+  "documento": "uq_reologia_h14_llp",
+  "fecha": "2026-12-01",
+  "zona": "Europe/Madrid",
+  "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+  "licencias": {
+   "documentos": "CC BY 4.0",
+   "codigo": "MIT"
+  },
+  "nivel_e": "E2_simulacion_numerica_propia",
+  "nivel_e_fisica": "E1",
+  "aviso": [
+   "Simulación ≠ experimento",
+   "Modelo ≠ realidad",
+   "Rangos = hipótesis de exploración, no distribuciones medidas"
+  ],
+  "script": "code/uq_reologia_h14.py",
+  "semilla": 20261201,
+  "sha256_csv": "cc4a21a28e65ab9fdf485afe779da384f68694a623da871da218c0c71481630d"
+ },
+ "objetivo": "Cuantificar la incertidumbre de forma reológica (λ, n, a) pedida en H-14, con μ0 y μ∞ fijos",
+ "datos_clave": {
+  "metodo": "Sobol S1 (Saltelli 2010) y ST (Jansen 1999), muestreo uniforme independiente, bootstrap 200",
+  "rangos_hipotesis": {
+   "lam": [
+    1.902,
+    3.313
+   ],
+   "n": [
+    0.22,
+    0.3568
+   ],
+   "a": [
+    1.25,
+    2.0
+   ]
+  },
+  "n_base": 4096,
+  "n_evaluaciones": 20480,
+  "geometria_sintetica": {
+   "radio_tubo_m": 0.0015,
+   "flujo": "Hagen-Poiseuille estacionario, pared rígida"
+  },
+  "resultados": [
+   {
+    "magnitud": "mu_mpa_s_gamma_0.1",
+    "carreau": 54.269114,
+    "carreau_yasuda_atribuido": 52.259844,
+    "dif_cy_vs_carreau_pct": -3.702,
+    "newtoniano_mu_inf": 3.45,
+    "p2_5": 50.701422,
+    "p50": 53.630082,
+    "p97_5": 55.075038,
+    "banda_rel_p2_5_pct": -6.574,
+    "banda_rel_p97_5_pct": 1.485,
+    "s1_lam": 0.2291,
+    "s1_n": 0.0175,
+    "s1_a": 0.7091,
+    "s1_lam_ic95": [
+     0.208,
+     0.2521
+    ],
+    "s1_n_ic95": [
+     0.0119,
+     0.0221
+    ],
+    "s1_a_ic95": [
+     0.6758,
+     0.741
+    ],
+    "st_lam": 0.2369,
+    "st_n": 0.017,
+    "st_a": 0.7476
+   },
+   {
+    "magnitud": "mu_mpa_s_gamma_1",
+    "carreau": 27.097651,
+    "carreau_yasuda_atribuido": 28.715339,
+    "dif_cy_vs_carreau_pct": 5.97,
+    "newtoniano_mu_inf": 3.45,
+    "p2_5": 23.500241,
+    "p50": 27.868216,
+    "p97_5": 33.032594,
+    "banda_rel_p2_5_pct": -13.276,
+    "banda_rel_p97_5_pct": 21.902,
+    "s1_lam": 0.7653,
+    "s1_n": 0.1708,
+    "s1_a": 0.0691,
+    "s1_lam_ic95": [
+     0.7321,
+     0.7999
+    ],
+    "s1_n_ic95": [
+     0.1542,
+     0.1849
+    ],
+    "s1_a_ic95": [
+     0.0554,
+     0.0816
+    ],
+    "st_lam": 0.7433,
+    "st_n": 0.1572,
+    "st_a": 0.0762
+   },
+   {
+    "magnitud": "mu_mpa_s_gamma_10",
+    "carreau": 8.978905,
+    "carreau_yasuda_atribuido": 8.650562,
+    "dif_cy_vs_carreau_pct": -3.657,
+    "newtoniano_mu_inf": 3.45,
+    "p2_5": 7.16124,
+    "p50": 8.672521,
+    "p97_5": 10.601367,
+    "banda_rel_p2_5_pct": -20.244,
+    "banda_rel_p97_5_pct": 18.07,
+    "s1_lam": 0.4483,
+    "s1_n": 0.5771,
+    "s1_a": 0.0,
+    "s1_lam_ic95": [
+     0.421,
+     0.4723
+    ],
+    "s1_n_ic95": [
+     0.5459,
+     0.6091
+    ],
+    "s1_a_ic95": [
+     -0.0007,
+     0.0008
+    ],
+    "st_lam": 0.4168,
+    "st_n": 0.5574,
+    "st_a": 0.0002
+   },
+   {
+    "magnitud": "mu_mpa_s_gamma_100",
+    "carreau": 4.707665,
+    "carreau_yasuda_atribuido": 4.3258,
+    "dif_cy_vs_carreau_pct": -8.112,
+    "newtoniano_mu_inf": 3.45,
+    "p2_5": 4.08288,
+    "p50": 4.463033,
+    "p97_5": 5.022107,
+    "banda_rel_p2_5_pct": -13.272,
+    "banda_rel_p97_5_pct": 6.679,
+    "s1_lam": 0.2255,
+    "s1_n": 0.7983,
+    "s1_a": -0.0,
+    "s1_lam_ic95": [
+     0.2078,
+     0.2417
+    ],
+    "s1_n_ic95": [
+     0.7648,
+     0.8322
+    ],
+    "s1_a_ic95": [
+     -0.0,
+     0.0
+    ],
+    "st_lam": 0.2041,
+    "st_n": 0.7819,
+    "st_a": 0.0
+   },
+   {
+    "magnitud": "mu_mpa_s_gamma_1000",
+    "carreau": 3.736,
+    "carreau_yasuda_atribuido": 3.595468,
+    "dif_cy_vs_carreau_pct": -3.762,
+    "newtoniano_mu_inf": 3.45,
+    "p2_5": 3.557327,
+    "p50": 3.645779,
+    "p97_5": 3.799364,
+    "banda_rel_p2_5_pct": -4.782,
+    "banda_rel_p97_5_pct": 1.696,
+    "s1_lam": 0.1312,
+    "s1_n": 0.89,
+    "s1_a": -0.0,
+    "s1_lam_ic95": [
+     0.1179,
+     0.1434
+    ],
+    "s1_n_ic95": [
+     0.8554,
+     0.9251
+    ],
+    "s1_a_ic95": [
+     -0.0,
+     0.0
+    ],
+    "st_lam": 0.1174,
+    "st_n": 0.8759,
+    "st_a": 0.0
+   },
+   {
+    "magnitud": "tau_w_pa_gamman_10",
+    "carreau": 0.099182,
+    "carreau_yasuda_atribuido": 0.096851,
+    "dif_cy_vs_carreau_pct": -2.35,
+    "newtoniano_mu_inf": 0.0345,
+    "p2_5": 0.079472,
+    "p50": 0.096577,
+    "p97_5": 0.117939,
+    "banda_rel_p2_5_pct": -19.873,
+    "banda_rel_p97_5_pct": 18.912,
+    "s1_lam": 0.4821,
+    "s1_n": 0.5427,
+    "s1_a": 0.0003,
+    "s1_lam_ic95": [
+     0.4539,
+     0.5072
+    ],
+    "s1_n_ic95": [
+     0.5119,
+     0.5727
+    ],
+    "s1_a_ic95": [
+     -0.0009,
+     0.0015
+    ],
+    "st_lam": 0.4498,
+    "st_n": 0.5229,
+    "st_a": 0.0006
+   },
+   {
+    "magnitud": "tau_w_pa_gamman_100",
+    "carreau": 0.494032,
+    "carreau_yasuda_atribuido": 0.453213,
+    "dif_cy_vs_carreau_pct": -8.262,
+    "newtoniano_mu_inf": 0.345,
+    "p2_5": 0.423199,
+    "p50": 0.467498,
+    "p97_5": 0.531869,
+    "banda_rel_p2_5_pct": -14.338,
+    "banda_rel_p97_5_pct": 7.659,
+    "s1_lam": 0.2444,
+    "s1_n": 0.7799,
+    "s1_a": -0.0,
+    "s1_lam_ic95": [
+     0.2257,
+     0.2612
+    ],
+    "s1_n_ic95": [
+     0.7458,
+     0.8137
+    ],
+    "s1_a_ic95": [
+     -0.0001,
+     0.0
+    ],
+    "st_lam": 0.2217,
+    "st_n": 0.7629,
+    "st_a": 0.0
+   },
+   {
+    "magnitud": "tau_w_pa_gamman_1000",
+    "carreau": 3.790347,
+    "carreau_yasuda_atribuido": 3.630567,
+    "dif_cy_vs_carreau_pct": -4.215,
+    "newtoniano_mu_inf": 3.45,
+    "p2_5": 3.58283,
+    "p50": 3.687843,
+    "p97_5": 3.867463,
+    "banda_rel_p2_5_pct": -5.475,
+    "banda_rel_p97_5_pct": 2.035,
+    "s1_lam": 0.1398,
+    "s1_n": 0.8817,
+    "s1_a": -0.0,
+    "s1_lam_ic95": [
+     0.126,
+     0.1522
+    ],
+    "s1_n_ic95": [
+     0.848,
+     0.9164
+    ],
+    "s1_a_ic95": [
+     -0.0,
+     0.0
+    ],
+    "st_lam": 0.1251,
+    "st_n": 0.8673,
+    "st_a": 0.0
+   }
+  ]
+ },
+ "tareas": [
+  "Sustituir los rangos de hipótesis por la incertidumbre de ajuste cuando se lea la tabla 2 primaria",
+  "Propagar a TAWSS en la geometría CFD real (MBM-T04)"
+ ],
+ "riesgos": [
+  "La fila Carreau-Yasuda sigue PENDIENTE DE VERIFICACIÓN en la primaria",
+  "El ejemplo de Poiseuille no representa una estenosis ni flujo pulsátil"
+ ],
+ "decisiones": [
+  "μ0 y μ∞ fijos (verificados en primaria); solo varía la forma"
+ ],
+ "proximo_paso": "Revisión de Lázaro; sin efecto sobre el MVP"
+}
