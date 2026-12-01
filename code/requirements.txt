@@ -3,3 +3,7 @@ numpy>=1.24
 # qiskit es necesario para ejecutar de verdad el test VQE de demostración
 # (el solver QUBO y los tests de Carreau-Yasuda / Kedem-Katchalsky no lo requieren).
 qiskit>=1.0
+pint>=0.24  # code/pennes_arrhenius.py (control dimensional) y tests/
+scipy>=1.11  # dependencia de Qiskit; declarada para que el entorno sea explícito
+pyscf>=2.5  # solo para el test de procedencia del Hamiltoniano DIDÁCTICO (H2/STO-3G)
+pytest>=8.0  # ejecución de la suite tests/

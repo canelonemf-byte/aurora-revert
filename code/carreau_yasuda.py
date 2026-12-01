@@ -57,35 +57,53 @@ def viscosidad_carreau_yasuda(
     return mu
 
 
-def tawss(tau_w: Iterable[float], dt: float | None = None) -> float:
+def _pesos_temporales(n: int, t) -> np.ndarray:
+    """Pesos de la regla del trapecio para tiempos t (no uniformes); None -> uniforme."""
+    if t is None:
+        return np.full(n, 1.0 / n)
+    t = np.asarray(t, dtype=float)
+    if t.shape != (n,) or np.any(np.diff(t) <= 0.0):
+        raise ValueError("t debe ser creciente y tener una muestra por cada τ_w.")
+    w = np.zeros(n)
+    w[:-1] += np.diff(t) / 2.0
+    w[1:] += np.diff(t) / 2.0
+    return w / (t[-1] - t[0])
+
+
+def _como_matriz(tau_w) -> np.ndarray:
+    tau = np.asarray(list(tau_w), dtype=float)
+    if tau.size == 0:
+        raise ValueError("Se requiere al menos una muestra de τ_w.")
+    return tau[:, None] if tau.ndim == 1 else tau
+
+
+def tawss(tau_w: Iterable[float], dt: float | None = None, t=None) -> float:
     """Esfuerzo cortante parietal medio temporal, en las mismas unidades que τ_w.
 
     Definición del dossier: TAWSS = (1/T) ∫_0^T |τ_w| dt
-    Con muestras uniformes se usa la media aritmética de |τ_w| (equivalente a
-    regla rectangular con paso constante). dt se admite por compatibilidad
-    de interfaz; no altera el resultado si el muestreo es uniforme.
+    τ_w puede ser escalar (N,) o vectorial (N, 3). Sin `t` se asume muestreo
+    uniforme (media aritmética); con `t` se usa la regla del trapecio, válida
+    para muestreo no uniforme. `dt` se conserva por compatibilidad.
     """
-    tau = np.asarray(list(tau_w), dtype=float)
-    if tau.size == 0:
-        raise ValueError("Se requiere al menos una muestra de τ_w.")
     if dt is not None and dt <= 0.0:
         raise ValueError("dt debe ser positivo.")
-    return float(np.mean(np.abs(tau)))
+    tau = _como_matriz(tau_w)
+    w = _pesos_temporales(tau.shape[0], t)
+    return float(np.sum(w * np.linalg.norm(tau, axis=1)))
 
 
-def osi(tau_w: Iterable[float]) -> float:
-    """Índice de cizallamiento oscilatorio (adimensional).
+def osi(tau_w: Iterable[float], t=None) -> float:
+    """Índice de cizallamiento oscilatorio (adimensional), en [0, 0.5].
 
-    Definición del dossier:
+    Definición del dossier (He y Ku 1996, DOI 10.1115/1.2795948):
         OSI = (1/2) (1 − |∫ τ_w dt| / ∫ |τ_w| dt)
-    Con muestreo uniforme los factores de paso se cancelan. Si la integral de
-    |τ_w| es nula (reposo), se define OSI = 0.
+    τ_w puede ser escalar (N,) o vectorial (N, 3); en el caso vectorial |·| es
+    la norma euclídea. Si la integral de |τ_w| es nula (reposo), OSI = 0.
     """
-    tau = np.asarray(list(tau_w), dtype=float)
-    if tau.size == 0:
-        raise ValueError("Se requiere al menos una muestra de τ_w.")
-    num = float(np.abs(np.sum(tau)))
-    den = float(np.sum(np.abs(tau)))
+    tau = _como_matriz(tau_w)
+    w = _pesos_temporales(tau.shape[0], t)
+    num = float(np.linalg.norm(np.sum(w[:, None] * tau, axis=0)))
+    den = float(np.sum(w * np.linalg.norm(tau, axis=1)))
     if den == 0.0:
         return 0.0
     return 0.5 * (1.0 - num / den)
@@ -129,6 +147,21 @@ class TestTAWSS_OSI_EjemploSintetico(unittest.TestCase):
         tau = np.sin(t)
         self.assertAlmostEqual(osi(tau), 0.5, places=12)
         self.assertAlmostEqual(tawss(tau), float(np.mean(np.abs(tau))), places=15)
+
+
+class TestTAWSS_OSI_Vectorial_NoUniforme(unittest.TestCase):
+    """Ejemplos sintéticos; no son datos clínicos."""
+
+    def test_vector_que_gira_osi_0_5(self):
+        t = np.linspace(0.0, 1.0, 4001)
+        tau = np.stack([np.cos(2 * math.pi * t), np.sin(2 * math.pi * t), 0 * t], axis=1)
+        self.assertAlmostEqual(osi(tau, t=t), 0.5, places=6)
+        self.assertAlmostEqual(tawss(tau, t=t), 1.0, places=9)
+
+    def test_muestreo_no_uniforme_con_t(self):
+        t = np.concatenate([np.linspace(0, 0.5, 900, endpoint=False), np.linspace(0.5, 1.0, 100)])
+        tau = np.where(t < 0.5, 0.2, 2.0)
+        self.assertAlmostEqual(tawss(tau, t=t), 1.1, delta=1.1 * 5e-3)
 
 
 if __name__ == "__main__":

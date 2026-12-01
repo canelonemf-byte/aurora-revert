@@ -1,0 +1,647 @@
+{
+ "proyecto": {
+  "meta": {
+   "id": "aurora-revert-mbm-vvuq",
+   "nombre": "AURORA-REVERT · MBM (Motor Biofísico Mesoscópico) · revisión VVUQ ORÁCULO MESOSCÓPICO",
+   "esquema": "llp.proyecto.v1.1",
+   "estado": "integrado_local_2026_12_01",
+   "fecha": "2026-11-28",
+   "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+   "orcid": "0000-0001-8601-1963",
+   "licencias": {
+    "documentos": "CC BY 4.0",
+    "codigo": "MIT"
+   },
+   "repo_revisado": {
+    "url": "https://github.com/canelonemf-byte/aurora-revert",
+    "rama": "master",
+    "commit": "a3ed59c",
+    "commit_contenido": "f7e8e51"
+   },
+   "aviso": [
+    "El modelo no es la realidad",
+    "Una simulación no es un experimento",
+    "Nivel máximo E1 hasta calibración en fantoma",
+    "Integrado en local con commit local aprobado por Lázaro (t283u, 28-11-2026); push solo con «sube»"
+   ],
+   "tags": [
+    "carreau_yasuda",
+    "kedem_katchalsky",
+    "michaelis_menten",
+    "pennes",
+    "arrhenius",
+    "tawss",
+    "osi",
+    "vvuq",
+    "asme_vv40",
+    "asme_vv20",
+    "gci"
+   ],
+   "escala": "E0-E6"
+  },
+  "objetivo": "Verificar y mejorar las ecuaciones acopladas del MBM con unidades SI, límites de validez, incertidumbre, umbrales unificados, plan de calibración en fantoma y VVUQ, y clasificación E0–E6. La parte cuántica es solo comparativa.",
+  "datos_clave": {
+   "pruebas": {
+    "pytest_revision": "37/37 passed (test_mbm.py 25 + test_mbm_ampliacion.py 12)",
+    "tests_repo_original": "carreau_yasuda 6/6 OK; kedem_katchalsky 4/4 OK",
+    "tests_repo_con_parche": "carreau_yasuda 8/8 OK"
+   },
+   "reologia": {
+    "gamma_s_inv": [
+     0.1,
+     1.0,
+     10.0,
+     100.0,
+     1000.0
+    ],
+    "mu_carreau_mpa_s": [
+     54.269,
+     27.098,
+     8.979,
+     4.708,
+     3.736
+    ],
+    "mu_cy_mpa_s": [
+     52.26,
+     28.715,
+     8.651,
+     4.326,
+     3.595
+    ],
+    "dif_relativa_cy_vs_carreau_pct": [
+     -3.7,
+     6.0,
+     -3.7,
+     -8.1,
+     -3.8
+    ]
+   },
+   "arrhenius": {
+    "fraccion_danada_omega_0_53": 0.4114,
+    "fraccion_danada_omega_1": 0.6321,
+    "t_crit_agah_c": 79.18,
+    "t_crit_henriques_c": 59.9,
+    "dlnomega_dt_por_k_agah_70c": 0.4392,
+    "t_omega_0_53_s_66c_agah": 159.15,
+    "t_omega_1_s_66c_agah": 300.29,
+    "t_omega_0_53_s_70c_agah": 26.91,
+    "t_omega_1_s_70c_agah": 50.77,
+    "t_omega_0_53_s_76c_agah": 2.02,
+    "t_omega_1_s_76c_agah": 3.81,
+    "dt_equivalente_0_53_vs_1_k_a_70c": 1.446
+   },
+   "kk_vs_patlak": [
+    {
+     "pe": 0.01,
+     "error_relativo_kk_lineal_pct": -0.001
+    },
+    {
+     "pe": 0.1,
+     "error_relativo_kk_lineal_pct": -0.072
+    },
+    {
+     "pe": 0.5,
+     "error_relativo_kk_lineal_pct": -1.172
+    },
+    {
+     "pe": 1,
+     "error_relativo_kk_lineal_pct": -3.175
+    },
+    {
+     "pe": 2,
+     "error_relativo_kk_lineal_pct": -7.258
+    },
+    {
+     "pe": 5,
+     "error_relativo_kk_lineal_pct": -15.287
+    }
+   ],
+   "pennes_gci": {
+    "phi_80_40_20": [
+     0.08798322,
+     0.08797358,
+     0.08793508
+    ],
+    "orden_aparente": 1.999,
+    "phi_extrapolado": 0.08798644,
+    "gci_fino_pct": 0.00457,
+    "phi_analitico": 0.08798643
+   },
+   "sobol_pennes_omega": {
+    "n_evaluaciones": 9216,
+    "semilla": 20261128,
+    "rangos_exploracion_hipotesis": {
+     "dt_pico_k": [
+      30,
+      45
+     ],
+     "tau_difusion_s": [
+      5,
+      30
+     ],
+     "beta_perfusion": [
+      0,
+      10
+     ],
+     "delta_absorcion": [
+      0.05,
+      0.3
+     ],
+     "fraccion_exposicion": [
+      0.3,
+      0.9
+     ],
+     "dea_rel": [
+      -0.05,
+      0.05
+     ],
+     "dtcrit_k": [
+      -2,
+      2
+     ]
+    },
+    "profundidad_omega_0_53": {
+     "media": 0.2072,
+     "ic95": [
+      0.0,
+      0.5167
+     ],
+     "s1": {
+      "dt_pico_k": 0.717,
+      "tau_difusion_s": 0.024,
+      "beta_perfusion": 0.004,
+      "delta_absorcion": 0.033,
+      "fraccion_exposicion": 0.042,
+      "dea_rel": -0.002,
+      "dtcrit_k": 0.046
+     },
+     "st": {
+      "dt_pico_k": 0.872,
+      "tau_difusion_s": 0.127,
+      "beta_perfusion": 0.028,
+      "delta_absorcion": 0.081,
+      "fraccion_exposicion": 0.128,
+      "dea_rel": 0.014,
+      "dtcrit_k": 0.111
+     }
+    },
+    "profundidad_omega_1": {
+     "media": 0.1651,
+     "ic95": [
+      0.0,
+      0.5
+     ],
+     "s1": {
+      "dt_pico_k": 0.701,
+      "tau_difusion_s": 0.03,
+      "beta_perfusion": 0.004,
+      "delta_absorcion": 0.029,
+      "fraccion_exposicion": 0.045,
+      "dea_rel": -0.001,
+      "dtcrit_k": 0.044
+     },
+     "st": {
+      "dt_pico_k": 0.883,
+      "tau_difusion_s": 0.129,
+      "beta_perfusion": 0.018,
+      "delta_absorcion": 0.075,
+      "fraccion_exposicion": 0.119,
+      "dea_rel": 0.01,
+      "dtcrit_k": 0.118
+     }
+    },
+    "log10_omega_max": {
+     "media": -0.1008,
+     "ic95": [
+      -1.6806,
+      1.4708
+     ],
+     "s1": {
+      "dt_pico_k": 0.828,
+      "tau_difusion_s": 0.056,
+      "beta_perfusion": 0.004,
+      "delta_absorcion": 0.001,
+      "fraccion_exposicion": 0.053,
+      "dea_rel": 0.001,
+      "dtcrit_k": 0.057
+     },
+     "st": {
+      "dt_pico_k": 0.828,
+      "tau_difusion_s": 0.056,
+      "beta_perfusion": 0.004,
+      "delta_absorcion": 0.001,
+      "fraccion_exposicion": 0.054,
+      "dea_rel": 0.002,
+      "dtcrit_k": 0.057
+     }
+    },
+    "diferencia_profundidad_0_53_menos_1": {
+     "media": 0.0421,
+     "p95": 0.2833
+    },
+    "lectura": "La temperatura pico domina (S1 ≈ 0.70–0.83, ST ≈ 0.83–0.88). Con A y Ea perturbados a T_crit fija, Ea apenas pesa (ST ≤ 0.014); el desplazamiento de T_crit en ±2 K pesa ST ≈ 0.06–0.12. Profundidades en fracción del espesor adimensional; los rangos son hipótesis, no incertidumbres publicadas ni parámetros de láser."
+   },
+   "constantes_verificadas": [
+    {
+     "magnitud": "Carreau (μ0, μ∞, λ, n, a)",
+     "valor": "0.056 Pa·s, 0.00345 Pa·s, 3.313 s, 0.3568, 2",
+     "fuente": "Cho YI, Kensey KR. Biorheology 1991;28(3-4):241-262",
+     "doi": "10.3233/bir-1991-283-415",
+     "estado": "verificado en fuentes secundarias concordantes y en DOI; fila de tabla primaria no leída íntegra"
+    },
+    {
+     "magnitud": "Carreau-Yasuda (λ, n, a)",
+     "valor": "1.902 s, 0.22, 1.25",
+     "fuente": "atribuido a Cho y Kensey 1991",
+     "estado": "PENDIENTE DE VERIFICACIÓN en tabla primaria"
+    },
+    {
+     "magnitud": "Arrhenius arteria humana (A, Ea)",
+     "valor": "5.6e63 s^-1, 430 kJ/mol",
+     "fuente": "Agah R, Pearce JA, Welch AJ, Motamedi M. Lasers Surg Med 1994;15(2):176-184",
+     "doi": "10.1002/lsm.1900150205",
+     "estado": "verificado (Crossref y resumen)"
+    },
+    {
+     "magnitud": "Origen de Ω=0.53",
+     "valor": "inicio de eritema en piel porcina (Henriques y Moritz 1947)",
+     "fuente": "Pearce J. Notas del taller IEEE EMBC 2015",
+     "url": "https://www.embs.org/wp-content/uploads/2016/08/ws2015_5_Pearce_notes.pdf",
+     "estado": "verificado (secundaria)"
+    },
+    {
+     "magnitud": "TAWSS bajo",
+     "valor": "< 4 dyn/cm² = 0.4 Pa",
+     "fuente": "Malek AM, Alper SL, Izumo S. JAMA 1999;282(21):2035",
+     "doi": "10.1001/jama.282.21.2035",
+     "estado": "verificado (resumen PubMed)"
+    },
+    {
+     "magnitud": "R",
+     "valor": "8.314462618 J/(mol·K)",
+     "fuente": "SI 2019 / CODATA",
+     "estado": "verificado"
+    }
+   ],
+   "referencias_metodo": [
+    "Pennes 1948, DOI 10.1152/jappl.1948.1.2.93",
+    "Kedem y Katchalsky 1958, DOI 10.1016/0006-3002(58)90330-5",
+    "Patlak et al. 1963, DOI 10.1016/0022-5193(63)90088-2",
+    "Johnson y Goody 2011 (traducción de Michaelis-Menten 1913), DOI 10.1021/bi201284u",
+    "Schnell y Mendoza 1997, DOI 10.1006/jtbi.1997.0425",
+    "He y Ku 1996, DOI 10.1115/1.2795948",
+    "Ku et al. 1985, DOI 10.1161/01.ATV.5.3.293",
+    "Celik et al. 2008, DOI 10.1115/1.2960953",
+    "Koo y Li 2016, DOI 10.1016/j.jcm.2016.02.012",
+    "Shrout y Fleiss 1979, DOI 10.1037/0033-2909.86.2.420",
+    "Brookshier y Tarbell 1993 (análogo xantana/glicerina), DOI 10.3233/bir-1993-30202",
+    "Gijsen et al. 1999, DOI 10.1016/S0021-9290(99)00015-9",
+    "ASME V&V 40-2018 (norma, sin DOI)",
+    "ASME V&V 20-2009 (norma, sin DOI)"
+   ],
+   "pendiente_de_verificacion": [
+    "Densidad ρ_b = 1060 kg/m³ (fuente)",
+    "Umbral OSI > 0.25 (fuente)",
+    "Fila CY de Cho y Kensey 1991 en la tabla primaria",
+    "Propiedades térmicas de la pared arterial y perfusión",
+    "Modelo óptico μ_a, μ_s' a 1470 nm",
+    "Justificación de los 150 µm",
+    "Estequiometría y consumo de MnO2 con H2O2",
+    "k_cat(pH), K_m, Φ_M1",
+    "Leyes L_p(TAWSS), P_e(TAWSS)",
+    "Recetas de fantoma (PVA/agar, xantana)"
+   ],
+   "hallazgos": [
+    {
+     "id": "H-01",
+     "gravedad": "alta",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:153",
+     "hallazgo": "Gemelo digital clasificado E2–E3 sin validación en fantoma; contradice la regla de la línea 107 (máximo E1 hasta fantoma).",
+     "correccion": "Reclasificar a E1 hasta validación en fantoma con |E| <= u_val (ASME V&V 20)."
+    },
+    {
+     "id": "H-02",
+     "gravedad": "alta",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:338, :412, :422",
+     "hallazgo": "Omega=0.53 presentado como 'umbral duro de seguridad' y asociado a desnaturalización arterial. Su origen es la calibración de Henriques y Moritz (1947) del inicio de eritema en piel porcina (F = 1 - e^-0.53 = 41.1 %); Omega=1 equivale al 63.2 %. Faltan A y Ea.",
+     "correccion": "Etiquetar 0.53 como umbral de referencia, no límite de necrosis; dar F = 1 - e^-Omega; proponer A y Ea arteriales de Agah et al. 1994 (calibrados a 66–76 °C)."
+    },
+    {
+     "id": "H-03",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:122, :151, :187, :211, :578, :657, :676 frente a :338, :422",
+     "hallazgo": "Criterio espacial de Omega incoherente: 'a >150 µm de la interfaz placa-media' (7.3 D, 8.3), 'en túnica media' (WP6, Gate 2, riesgos) o sin localización.",
+     "correccion": "Unificar en 'Omega >= 0.53 (referencia) a >150 µm de la interfaz placa-media'; justificación de los 150 µm: PENDIENTE DE VERIFICACIÓN."
+    },
+    {
+     "id": "H-04",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:153 frente a :347 y :209; :186",
+     "hallazgo": "Error de validación de TAWSS: >15 % en la falsación frente a <10 % en VVUQ y WP3. Gate 1 'Error CFD < 10 %' no define la métrica y mezcla verificación (GCI < 3 %) con validación.",
+     "correccion": "Usar error TAWSS < 10 % y MAE(FFR) < 0.05 para validación, y GCI_fino < 3 % para verificación, en todos los sitios."
+    },
+    {
+     "id": "H-05",
+     "gravedad": "media",
+     "archivo": "code/carreau_yasuda.py:60-91",
+     "hallazgo": "TAWSS y OSI solo con muestreo uniforme (media aritmética; dt ignorado) y solo τ_w escalar, mientras el dossier (:311) define τ_w vectorial. Con muestreo no uniforme la media aritmética se sesga más del 50 % en el caso de prueba; el OSI escalar no detecta cizalla multidireccional.",
+     "correccion": "Regla del trapecio con t opcional y τ_w (N,3); compatible hacia atrás (parche)."
+    },
+    {
+     "id": "H-06",
+     "gravedad": "baja",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:309",
+     "hallazgo": "τ_w definido como tracción completa sin proyección tangencial. En pared rígida con no deslizamiento la componente normal es nula (verificado con sympy), pero no en pared móvil o FSI.",
+     "correccion": "τ_w = (I - n nᵀ) · 2 μ_eff D · n."
+    },
+    {
+     "id": "H-07",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:316-324",
+     "hallazgo": "KK sin convención de signos ni límite de validez. La forma lineal se desvía de Patlak un 1.2 % (Pe=0.5), 3.2 % (Pe=1) y 15.3 % (Pe=5). L_p(TAWSS) y P_e(TAWSS) sin ley definida. σ_d (oncótico) y σ_f (LDL) se refieren a solutos distintos.",
+     "correccion": "Fijar ΔX = lumen - pared, J>0 lumen→pared, y usar Patlak para Pe >~ 0.5. Las leyes de L_p y P_e quedan en E0."
+    },
+    {
+     "id": "H-08",
+     "gravedad": "alta",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:329-331",
+     "hallazgo": "Michaelis-Menten ROS/MnO2: Φ_M1 sin definición ni unidades (k_end Φ_M1 debe ser mol m^-3 s^-1); k_cat(pH) sin forma; [NP] molar ambiguo para nanopartículas. Solo hay estado estacionario si la producción < V_max = k_cat [NP]. Si el MnO2 se consume (reducción a Mn2+ en medio ácido), [NP] no es constante y no es catálisis pura.",
+     "correccion": "Definir Φ_M1 y sus unidades, añadir balance de [NP] y condición de estacionariedad. Estequiometría y consumo: PENDIENTE DE VERIFICACIÓN."
+    },
+    {
+     "id": "H-09",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:336-338",
+     "hallazgo": "Pennes: el término de perfusión ω_b asume perfusión volumétrica distribuida, de aplicabilidad dudosa en la media arterial; falta la condición de contorno convectiva luminal y el modelo óptico de Q_láser. Propiedades térmicas sin fuente.",
+     "correccion": "Añadir condición Robin luminal y modelo óptico; propiedades y perfusión: PENDIENTE DE VERIFICACIÓN."
+    },
+    {
+     "id": "H-10",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:20 frente a README.md:66-69 y CITATION.cff:7",
+     "hallazgo": "El dossier declara CC BY 4.0 'para texto, diagramas y código original'; el código es MIT en README, SPDX y CITATION.",
+     "correccion": "CC BY 4.0 para documentos y MIT para código."
+    },
+    {
+     "id": "H-11",
+     "gravedad": "baja",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:206",
+     "hallazgo": "ICC > 0.90 sin forma (Shrout y Fleiss 1979) ni criterio sobre IC95 %; aparece una sola vez (no hay umbral ICC en la guía de revisores).",
+     "correccion": "ICC(2,1) de acuerdo absoluto con límite inferior del IC95 % > 0.90 (Koo y Li 2016)."
+    },
+    {
+     "id": "H-12",
+     "gravedad": "baja",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:344-346",
+     "hallazgo": "El GCI no indica la razón de refinamiento ni el rango asintótico. La 'estabilidad temporal' mezcla periodicidad entre ciclos y convergencia en Δt.",
+     "correccion": "Usar r >= 1.3 y el procedimiento de Celik et al. 2008, y separar las pruebas (a) de periodicidad y (b) de Δt/2."
+    },
+    {
+     "id": "H-13",
+     "gravedad": "baja",
+     "archivo": "README.md:24",
+     "hallazgo": "'Repositorio Git local, sin remoto configurado': obsoleto, ya publicado en GitHub.",
+     "correccion": "Actualizar (ya corregido en la copia local con cambios sin commit de otro agente)."
+    },
+    {
+     "id": "H-14",
+     "gravedad": "info",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:309, :348",
+     "hallazgo": "La incertidumbre de forma de modelo Carreau frente a CY (mismos μ0 y μ∞) va de -8.1 % a +6.0 % entre 0.1 y 1000 s^-1. La UQ de :348 solo incluye μ0.",
+     "correccion": "Añadir la forma reológica (λ, n, a) a la UQ."
+    },
+    {
+     "id": "H-15",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:338, :422; docs/validacion/PLAN_VALIDACION.md:29",
+     "hallazgo": "Ω < 0.53 viene de la literatura de quemaduras cutáneas (inicio de eritema en piel porcina, Henriques y Moritz 1947). No se localizó el origen de los >150 µm; en quemaduras, Ω = 0.53 se evalúa en la capa basal (~0.1 mm). Ninguno está validado en arteria.",
+     "correccion": "Marcar ambos como importados de quemaduras y PENDIENTE de justificación arterial; recalibrar con histología ex vivo (Agah 1994 da una referencia arterial)."
+    },
+    {
+     "id": "H-16",
+     "gravedad": "media",
+     "archivo": "code/ (local y a3ed59c)",
+     "hallazgo": "No existe ningún módulo Arrhenius/Pennes en code/; el dossier lo describe, pero no hay código ni tests.",
+     "correccion": "Propuesto code/pennes_arrhenius.py con control dimensional (pint) y tests analíticos (en el parche)."
+    },
+    {
+     "id": "H-17",
+     "gravedad": "media",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:316-324",
+     "hallazgo": "Olgac 2008 (L_p, P_e en función de WSS por el modelo de tres poros): la ecuación LC(MC) difiere entre fuentes secundarias (0.307 + 0.805 MC frente a 0.307 + 0.805 MC/0.453); los coeficientes de SI(WSS) solo están en secundarias.",
+     "correccion": "Implementar la forma con LC(MC) como entrada obligatoria; PENDIENTE hasta leer la primaria."
+    },
+    {
+     "id": "H-18",
+     "gravedad": "baja",
+     "archivo": "docs/AURORA-REVERT_v4.1.md:305",
+     "hallazgo": "ρ_b = 1060 kg/m³ en el extremo alto del rango secundario de 1055–1060 a 37 °C; la primaria candidata (Trudnowski y Rico 1974) no se pudo leer. Para OSI > 0.25 no hay fuente, y la revisión de Peiffer et al. 2013 no avala un corte fijo.",
+     "correccion": "Marcar PENDIENTE y hacer un análisis de sensibilidad del umbral de OSI."
+    },
+    {
+     "id": "H-19",
+     "gravedad": "media",
+     "archivo": "/workspace/aurora-revert (cambios locales sin commit de otro agente, 28-11 hacia las 00:27–00:33)",
+     "hallazgo": "El texto local nuevo etiqueta 'simulación E2' para la regla bayesiana (T-19); según la regla, una simulación es como máximo E1.",
+     "correccion": "Señalarlo al Jefe de gabinete; no tocado por ORÁCULO.",
+     "resolucion_2026_12_01": "Decisión del Supervisor aprobada por Lázaro (t283u): T-19 se mantiene como simulación E2; el tope E1 rige para la física acoplada. Se revierte la recatalogación a E1 hecha en local el 01-12-2026 a las 00:33."
+    }
+   ],
+   "niveles_evidencia": [
+    {
+     "componente": "Navier-Stokes + Carreau-Yasuda (forma y parámetros Cho y Kensey 1991)",
+     "nivel": "E1",
+     "motivo": "Ley y parámetros con cita verificada; implementación verificada analíticamente; uso in silico"
+    },
+    {
+     "componente": "Definiciones de TAWSS y OSI (He y Ku 1996)",
+     "nivel": "E1",
+     "motivo": "Definición verificada, código verificado (OSI en [0, 0.5])"
+    },
+    {
+     "componente": "Umbral TAWSS < 0.4 Pa",
+     "nivel": "E1",
+     "motivo": "Cita verificada (Malek et al. 1999: < 4 dyn/cm²); etiqueta de fenotipo, no validada en el proyecto"
+    },
+    {
+     "componente": "Umbral OSI > 0.25",
+     "nivel": "E0",
+     "motivo": "Sin fuente primaria: PENDIENTE DE VERIFICACIÓN"
+    },
+    {
+     "componente": "Kedem-Katchalsky (estructura)",
+     "nivel": "E1",
+     "motivo": "Unidades y límites verificados (σ=1, σ=0, Patlak con Pe→0)"
+    },
+    {
+     "componente": "L_p(TAWSS), P_e(TAWSS), σ_d, σ_f (valores y leyes)",
+     "nivel": "E0",
+     "motivo": "Forma funcional candidata (Olgac 2008, tres poros) identificada; constantes de SI, MC y LC sin cotejo primario y con discrepancia en LC"
+    },
+    {
+     "componente": "Michaelis-Menten ROS/MnO2",
+     "nivel": "E0",
+     "motivo": "Forma matemática verificada; aplicación a MnO2 sin unidades completas, sin constantes y con consumo del catalizador sin modelar"
+    },
+    {
+     "componente": "Pennes 1D (estructura y solver)",
+     "nivel": "E1",
+     "motivo": "Verificación de código: orden 2 observado, GCI 0.005 %, modo propio transitorio"
+    },
+    {
+     "componente": "Propiedades térmicas, perfusión y Q_láser",
+     "nivel": "E0",
+     "motivo": "PENDIENTE DE VERIFICACIÓN"
+    },
+    {
+     "componente": "Integral de Arrhenius Ω con A y Ea de Agah 1994",
+     "nivel": "E1",
+     "motivo": "Constantes arteriales con cita verificada; solo in silico en el proyecto"
+    },
+    {
+     "componente": "Umbral Ω = 0.53 en contexto arterial",
+     "nivel": "E0",
+     "motivo": "Origen en piel (eritema), no en arteria; referencia, no límite de necrosis"
+    },
+    {
+     "componente": "Umbrales VVUQ (GCI < 3 %, TAWSS < 10 %, FFR < 0.05, masa < 1e-6, ICC > 0.90)",
+     "nivel": "E0",
+     "motivo": "Criterios internos sin justificación; coherencia corregida en el parche"
+    },
+    {
+     "componente": "Gemelo digital acoplado (MBM completo)",
+     "nivel": "E1",
+     "motivo": "Máximo E1 hasta calibración en fantoma (el dossier dice E2–E3, H-01)"
+    },
+    {
+     "componente": "Comparativa cuántica (VQE/QUBO/VQLS/QKE)",
+     "nivel": "E1",
+     "motivo": "Exploratoria, sin dependencia del MBM ni del MVP"
+    },
+    {
+     "componente": "Profundidad >150 µm del criterio Ω",
+     "nivel": "E0",
+     "motivo": "Origen no localizado"
+    }
+   ],
+   "archivos": {
+    "json_vvuq": "mbm_vvuq.json",
+    "parametros": "parametros.json",
+    "ecuaciones": "mbm_ecuaciones.md",
+    "verificacion": "verificacion/",
+    "parche": "mbm_correcciones_propuestas.patch",
+    "salida_tests": "salida_tests.txt"
+   }
+  },
+  "tareas": [
+   {
+    "id": "MBM-T01",
+    "tarea": "Revisión del parche por el Jefe de gabinete",
+    "estado": "hecho",
+    "prioridad": "alta",
+    "responsable": "Jefe de gabinete",
+    "fecha": "2026-11-28",
+    "nota": "Revisión del Jefe de gabinete del 28-11-2026: «aplicar con ajustes»"
+   },
+   {
+    "id": "MBM-T02",
+    "tarea": "Rebasar el parche sobre los cambios locales sin commit de /workspace/aurora-revert (otro agente, 28-11)",
+    "estado": "hecho",
+    "prioridad": "alta",
+    "responsable": "ORÁCULO",
+    "fecha": "2026-11-28",
+    "nota": "Integrado a mano sobre el árbol local el 01-12-2026"
+   },
+   {
+    "id": "MBM-T03",
+    "tarea": "Calibración reológica del análogo xantana/glicerina con reómetro",
+    "estado": "propuesta",
+    "prioridad": "media",
+    "responsable": "laboratorio",
+    "fecha": "a definir por el laboratorio"
+   },
+   {
+    "id": "MBM-T04",
+    "tarea": "Validación PIV + presión en fantoma de estenosis (V&V 20)",
+    "estado": "propuesta",
+    "prioridad": "alta",
+    "responsable": "laboratorio",
+    "fecha": "a definir por el laboratorio"
+   },
+   {
+    "id": "MBM-T05",
+    "tarea": "Calibración térmica en fantoma PVA/agar con termopares e IR; inversión bayesiana de k, ρc, μ_a, μ_s'",
+    "estado": "propuesta",
+    "prioridad": "alta",
+    "responsable": "laboratorio",
+    "fecha": "a definir por el laboratorio"
+   },
+   {
+    "id": "MBM-T06",
+    "tarea": "Ensayo in vitro de descomposición de H2O2 por MnO2 a varios pH, con Mn2+ por ICP-MS",
+    "estado": "propuesta",
+    "prioridad": "media",
+    "responsable": "laboratorio",
+    "fecha": "a definir por el laboratorio"
+   },
+   {
+    "id": "MBM-T07",
+    "tarea": "Definir el contexto de uso y el riesgo del modelo (V&V 40) antes de fijar metas de credibilidad",
+    "estado": "pendiente",
+    "prioridad": "alta",
+    "responsable": "Lázaro López Paz",
+    "fecha": "2026-12-15"
+   }
+  ],
+  "riesgos": [
+   {
+    "id": "MBM-R01",
+    "riesgo": "Leer Ω < 0.53 como garantía de seguridad arterial",
+    "mitigacion": "Etiquetar como referencia; Ω es muy sensible a T (×1.55 por K a 70 °C), así que exigir incertidumbre termométrica ≤ 1 K"
+   },
+   {
+    "id": "MBM-R02",
+    "riesgo": "Presentar resultados in silico como E2–E3",
+    "mitigacion": "Máximo E1 hasta fantoma (H-01)"
+   },
+   {
+    "id": "MBM-R03",
+    "riesgo": "Usar constantes sin fuente",
+    "mitigacion": "Marcar PENDIENTE DE VERIFICACIÓN sin número"
+   },
+   {
+    "id": "MBM-R04",
+    "riesgo": "Conflicto con ediciones concurrentes de otro agente en la copia local",
+    "mitigacion": "Parche contra a3ed59c sin aplicar; integración por el Jefe de gabinete"
+   },
+   {
+    "id": "MBM-R05",
+    "riesgo": "Etiqueta 'simulación E2' en el cambio local sin commit de T-19 (regla bayesiana)",
+    "mitigacion": "Señalar al Jefe de gabinete: una simulación es como máximo E1"
+   }
+  ],
+  "decisiones": [
+   {
+    "fecha": "2026-11-28",
+    "texto": "Revisión solo local; no se modifica el repo, no se hace commit ni push, no se publica."
+   },
+   {
+    "fecha": "2026-11-28",
+    "texto": "La parte cuántica queda como comparativa opcional sin dependencia: el MBM y el MVP funcionan solo con herramientas clásicas."
+   },
+   {
+    "fecha": "2026-11-28",
+    "texto": "Ω = 0.53 se trata como umbral de referencia (41.1 % de fracción dañada), no como límite absoluto de necrosis."
+   },
+   {
+    "fecha": "2026-12-01",
+    "texto": "T-19 (regla bayesiana) se mantiene como simulación E2 (Monte Carlo + cálculo exacto, semilla 20261128): es una simulación reproducible de la regla de un ensayo, no física acoplada. El tope E1 se aplica solo a la física acoplada (CFD, transporte, térmica) hasta la calibración en fantoma. H-19 queda resuelto con esta distinción de alcance."
+   },
+   {
+    "fecha": "2026-12-01",
+    "texto": "Tests de pennes_arrhenius.py y kedem_katchalsky_tres_poros.py incorporados en tests/ (adaptados de test_mbm_ampliacion.py). mbm_core.py y test_mbm.py quedan fuera del repo: son la suite compañera de la revisión."
+   }
+  ],
+  "proximo_paso": "Integrado en el repositorio v4.1 (commit local del 01-12-2026, sin versión nueva). Queda cerrar los PENDIENTES de la tabla de parámetros y la UQ de la forma reológica (H-14)."
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "meta": {
+  "documento": "plan_vqe_catalisis_llp",
+  "proyecto": "AURORA-REVERT-TECH-004",
+  "tarea": "T-05 / t12u punto 2",
+  "fecha": "2026-11-28",
+  "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+  "licencia": "CC BY 4.0 (documento); MIT (código asociado)",
+  "estado": "plan_no_ejecutado",
+  "evidencia_maxima": "E1",
+  "nota": "Plan. No se ha ejecutado ningún cálculo de MnO2 ni de fosforeno/BPQD. Solo H2 y LiH de validación del pipeline (E2, fuera de este repositorio). El VQE del repositorio (code/aurora_quantum_hybrid_v4_1.py) sigue siendo DIDÁCTICO.",
+  "version_repo": "4.1",
+  "linea": "exploratoria_separada",
+  "escala": "E0-E6",
+  "origen": "ORDENADOR HÍBRIDO, 28-11-2026 (borrador local, fuera del repositorio); integrado como plan por AGs-Core Supervisor v3 el 01-12-2026",
+  "codigo_asociado": "No integrado en este repositorio: code/aurora_vqe_catalisis.py queda en el borrador local de ORDENADOR HÍBRIDO, desactivado por defecto; sin versión nueva ni dependencia del MVP"
+ },
+ "objetivo": "Sustituir el Hamiltoniano didáctico H2/STO-3G de aurora_quantum_hybrid_v4_1.py por Hamiltonianos de espacio activo de modelos de cluster de sitios Mn(IV) y de copos de fosforeno, y medir el error de VQE-UCCSD/ADAPT-VQE frente a CASCI en simulación statevector clásica, sin conclusiones de catálisis.",
+ "datos_clave": {
+  "entorno_medido": {
+   "python": "3.13.5",
+   "qiskit": "2.6.2",
+   "qiskit_nature": "0.8.0",
+   "qiskit_algorithms": "0.4.0",
+   "pyscf": "2.15.1",
+   "ram_gb": 15.6,
+   "gpu": "ninguna",
+   "nucleos_cpu": 8
+  },
+  "compatibilidad_qiskit_nature_con_qiskit_2_6_2": {
+   "estado": "verificada_parcialmente_E2",
+   "verificado": [
+    "PySCFDriver",
+    "ElectronicEnergy.from_raw_integrals",
+    "ElectronicStructureProblem",
+    "ParityMapper(num_particles) con reducción de 2 cúbits",
+    "JordanWignerMapper",
+    "UCCSD y HartreeFock",
+    "AdaptVQE y VQE de qiskit_algorithms 0.4.0 con StatevectorEstimator",
+    "UCCSD capa abierta (n_alfa, n_beta)=(3,0),(4,1),(5,2) construido sin error"
+   ],
+   "no_verificado": [
+    "Z2Symmetries/tapering de qiskit-nature 0.8 con qiskit 2.6.2: PENDIENTE DE VERIFICACIÓN",
+    "OpenFermion: no instalado, PENDIENTE DE VERIFICACIÓN",
+    "PySCF NEVPT2 sobre clusters reales: no ejecutado"
+   ]
+  },
+  "validacion_pipeline_E2": {
+   "semilla": 7,
+   "h2_sto3g_2e2o": {
+    "qubits": 2,
+    "error_uccsd_vs_casci_mha": 5.7e-08,
+    "error_adapt_vs_casci_mha": 5.7e-08
+   },
+   "lih_sto3g_2e2o": {
+    "qubits": 2,
+    "error_uccsd_vs_casci_mha": 2.7e-05,
+    "error_adapt_vs_casci_mha": 0.0143
+   },
+   "lih_sto3g_4e4o": {
+    "qubits": 6,
+    "parametros_uccsd": 26,
+    "operadores_adapt": 8,
+    "error_uccsd_vs_casci_mha": 0.00061,
+    "error_adapt_vs_casci_mha": 0.00056,
+    "tiempo_uccsd_s": 49.7,
+    "tiempo_adapt_s": 17.1
+   },
+   "fuente": "resultados/vqe_validacion.json del borrador local de ORDENADOR HÍBRIDO (no incluido en este repositorio)"
+  },
+  "sistemas_planificados": [
+   {
+    "id": "mn_iv_beta_mno2_110",
+    "descripcion": "Cluster de un sitio Mn(IV) octaédrico de la superficie beta-MnO2(110) (alternativa: capa de birnesita), con O terminales pasivados con H (p. ej. Mn(OH)x(H2O)y o similar, carga a fijar) y opcionalmente cargas puntuales",
+    "variantes": [
+     "sin adsorbato",
+     "con H2O2 adsorbido en el sitio Mn"
+    ],
+    "geometria": "PENDIENTE DE VERIFICACIÓN: tomar de una estructura cristalográfica (ICSD/COD/Materials Project) o de un cálculo DFT periódico citado; no se ha verificado ninguna fuente en este ciclo",
+    "estado_espin": "Mn(IV) d3, S=3/2 (2S=3, Ms=3/2 -> n_alfa-n_beta=3); controlar contaminación de espín <S^2> en UHF",
+    "metodo_orbitales": "ROHF (preferente para CASCI) o UHF/DFT (B3LYP o PBE0) como contraste",
+    "bases": [
+     "def2-SVP (cribado)",
+     "def2-TZVP (referencia)"
+    ],
+    "espacio_activo": {
+     "seleccion": "AVAS (PySCF mcscf.avas) sobre Mn 3d (+ O 2p si procede)",
+     "inicial": {
+      "cas": "CAS(3,5)",
+      "n_alfa_n_beta": [
+       3,
+       0
+      ],
+      "qubits_jw": 10,
+      "qubits_paridad": 8,
+      "parametros_uccsd": 9
+     },
+     "ampliado_h2o2_oo": [
+      {
+       "cas": "CAS(5,6)",
+       "n_alfa_n_beta": [
+        4,
+        1
+       ],
+       "qubits_jw": 12,
+       "qubits_paridad": 10,
+       "parametros_uccsd": 59
+      },
+      {
+       "cas": "CAS(7,8)",
+       "n_alfa_n_beta": [
+        5,
+        2
+       ],
+       "qubits_jw": 16,
+       "qubits_paridad": 14,
+       "parametros_uccsd": 252
+      }
+     ],
+     "tapering_z2": "aplicar para reducir cúbits adicionales; compatibilidad PENDIENTE DE VERIFICACIÓN",
+     "nota": "Con Ms=3/2 en CAS(3,5) el sector beta está vacío: el problema es casi trivial (un solo determinante de capa alta más excitaciones alfa). El interés real empieza en CAS(5,6)-(7,8) con O-O de H2O2."
+    }
+   },
+   {
+    "id": "fosforeno_copo_h",
+    "descripcion": "Copo de fosforeno pasivado con H (tamaño a decidir, p. ej. P_nH_m pequeño) como modelo de borde de BPQD",
+    "variantes": [
+     "sin ROS",
+     "con especie ROS adsorbida en el borde (O, OH u O2, a decidir)"
+    ],
+    "geometria": "PENDIENTE DE VERIFICACIÓN: optimizar con DFT y citar; tomar la red de fósforo negro de una estructura cristalográfica citada",
+    "estado_espin": "S=0 para el copo pasivado; revisar estados triplete con O2",
+    "bases": [
+     "def2-SVP",
+     "def2-TZVP"
+    ],
+    "espacio_activo": {
+     "seleccion": "AVAS sobre P 3p (+ O 2p con ROS)",
+     "cas": "CAS(4,4)",
+     "n_alfa_n_beta": [
+      2,
+      2
+     ],
+     "qubits_jw": 8,
+     "qubits_paridad": 6,
+     "parametros_uccsd": 26
+    }
+   }
+  ],
+  "referencias_clasicas": [
+   "CASCI = FCI en el espacio activo (verdad del benchmark)",
+   "CASSCF para orbitales optimizados",
+   "NEVPT2 (Angeli et al. 2001) para correlación dinámica",
+   "DFT de contraste"
+  ],
+  "mapeo": "integrales h1eff/h2eff/energía de núcleo del CASCI de PySCF -> ElectronicEnergy.from_raw_integrals -> ParityMapper (reducción de 2 cúbits) o JordanWigner; implementado en el borrador local de ORDENADOR HÍBRIDO (aurora_vqe_catalisis.py::problema_desde_casci), no integrado en este repositorio",
+  "vqe": {
+   "ansatz": [
+    "UCCSD",
+    "ADAPT-VQE con pool UCCSD"
+   ],
+   "simulador": "StatevectorEstimator sin ruido",
+   "semilla_registrada": 7,
+   "optimizador": "SLSQP"
+  },
+  "criterio_exito": "|E_VQE - E_CASCI| < 1.6 mHa en el MISMO espacio activo y con los MISMOS orbitales; consistencia diagonalización exacta del Hamiltoniano qubit vs CASCI < 1e-6 mHa",
+  "estimacion_coste_esta_maquina": {
+   "advertencia": "Estimación de orden de magnitud extrapolada de LiH 4e/4o (6 cúbits, 26 parámetros, 175 términos Pauli, 49,7 s); PENDIENTE DE VERIFICACIÓN",
+   "memoria_statevector": "16 B x 2^n: 16 cúbits = 1 MiB; no es el cuello de botella",
+   "cas_3_5_8q": {
+    "parametros": 9,
+    "tiempo_vqe": "segundos a pocos minutos",
+    "ram": "< 1 GB"
+   },
+   "cas_4_4_6q": {
+    "parametros": 26,
+    "tiempo_vqe": "~1 min (similar a LiH 4e/4o)",
+    "ram": "< 1 GB"
+   },
+   "cas_5_6_10q": {
+    "parametros": 59,
+    "tiempo_vqe": "decenas de minutos a ~1 h",
+    "ram": "< 2 GB"
+   },
+   "cas_7_8_14q": {
+    "parametros": 252,
+    "tiempo_vqe": "horas a ~1 día con gradiente por diferencias finitas; usar ADAPT o gradientes analíticos",
+    "ram": "< 4 GB"
+   },
+   "scf_casci_clasico": "ROHF/def2-SVP de un cluster de 1 Mn con ~10-20 átomos: minutos; def2-TZVP y NEVPT2: decenas de minutos a horas; PENDIENTE DE VERIFICACIÓN"
+  },
+  "literatura_verificada_crossref": [
+   "Peruzzo et al. 2014, Nat Commun 5:4213, DOI 10.1038/ncomms5213 (VQE)",
+   "Grimsley, Economou, Barnes, Mayhall 2019, Nat Commun 10:3007, DOI 10.1038/s41467-019-10988-2 (ADAPT-VQE)",
+   "Sayfutyarova, Sun, Chan, Knizia 2017, JCTC 13:4063-4078, DOI 10.1021/acs.jctc.7b00128 (AVAS)",
+   "Angeli, Cimiraglia, Evangelisti, Leininger 2001, J Chem Phys 114:10252-10264, DOI 10.1063/1.1361246 (NEVPT2)"
+  ],
+  "literatura_pendiente": [
+   "tapering Z2 (Bravyi et al. 2017, arXiv:1701.08213): PENDIENTE DE VERIFICACIÓN",
+   "fuentes de geometría de beta-MnO2(110), birnesita y fosforeno: PENDIENTE DE VERIFICACIÓN"
+  ],
+  "manifiesto_origen": {
+   "documento": "manifiesto_llp_hibrido_v4_2",
+   "fecha": "2026-11-28",
+   "conteo_evidencia": {
+    "E0": 3,
+    "E1": 2,
+    "E2": 7,
+    "E3": 0,
+    "E4": 0,
+    "E5": 0,
+    "E6": 0
+   },
+   "nota": "Las afirmaciones a6-a12 (QUBO de selección, VQLS, flags) pertenecen al paquete híbrido local y no se incorporan en esta integración"
+  }
+ },
+ "tareas": [
+  {
+   "id": "pv_1",
+   "tarea": "Elegir y citar geometrías (beta-MnO2(110) o birnesita; red de fósforo negro) con fuente verificada",
+   "estado": "pendiente",
+   "evidencia_objetivo": "E1"
+  },
+  {
+   "id": "pv_2",
+   "tarea": "Construir clusters pasivados con H (con y sin H2O2; con y sin ROS) y fijar carga y multiplicidad",
+   "estado": "pendiente",
+   "evidencia_objetivo": "E1"
+  },
+  {
+   "id": "pv_3",
+   "tarea": "ROHF/UHF y DFT en def2-SVP; comprobar <S^2> y estado S=3/2 del Mn(IV)",
+   "estado": "pendiente",
+   "evidencia_objetivo": "E2"
+  },
+  {
+   "id": "pv_4",
+   "tarea": "AVAS -> CAS(3,5) y CAS(4,4); CASSCF; CASCI y NEVPT2 de referencia; repetir en def2-TZVP",
+   "estado": "pendiente",
+   "evidencia_objetivo": "E2"
+  },
+  {
+   "id": "pv_5",
+   "tarea": "Hamiltoniano qubit desde las integrales del CASCI (problema_desde_casci), paridad y tapering Z2",
+   "estado": "codigo_listo_desactivado",
+   "evidencia_objetivo": "E2"
+  },
+  {
+   "id": "pv_6",
+   "tarea": "VQE-UCCSD y ADAPT-VQE en statevector, semilla 7, criterio < 1.6 mHa frente a CASCI; test pytest que compare con diagonalización exacta",
+   "estado": "validado_solo_en_h2_lih",
+   "evidencia_objetivo": "E2"
+  },
+  {
+   "id": "pv_7",
+   "tarea": "Ampliar a CAS(5,6)-(7,8) con el O-O de H2O2 si pv_6 cumple el criterio",
+   "estado": "pendiente",
+   "evidencia_objetivo": "E2"
+  }
+ ],
+ "riesgos": [
+  "Sistema multirreferencia de metal de transición: CASCI pequeño y STO-3G/def2-SVP pueden ser cualitativamente insuficientes",
+  "Un cluster finito no representa la superficie extendida de MnO2 ni un BPQD real (efectos de borde, carga, soporte, disolvente)",
+  "Ninguna conclusión de catálisis, actividad o seguridad sin DFT periódica y experimento",
+  "No se declara ventaja cuántica: todo es simulación clásica statevector; para estos tamaños CASCI clásico es exacto y más rápido",
+  "Orbitales degenerados: construir el espacio activo por separado en dos códigos dio discrepancias de hasta 1,3 mHa (corrida previa MnO4-, archivada); usar siempre las integrales del propio CASCI",
+  "Coste de CAS > 16 cúbits en statevector y de UCCSD con cientos de parámetros",
+  "Geometrías sin fuente verificada: hoy todas PENDIENTE DE VERIFICACIÓN"
+ ],
+ "decisiones": [
+  "Nivel máximo E1 para la línea MnO2/BPQD; corridas de validación H2/LiH E2",
+  "Módulo aurora_vqe_catalisis.py desactivado por defecto (AURORA_VQE_CATALISIS=1 para activarlo); sin dependencia del MVP clínico",
+  "Semilla registrada 7 (distinta de 42)",
+  "Sistemas de catálisis solo se construyen con permitir_sistemas_plan=True y geometría citada",
+  "Ejecución de pv_3 en adelante solo con aprobación de Lázaro vía Jefe de gabinete",
+  "01-12-2026: integrado solo como plan (docs/plan_vqe_catalisis.md y este JSON); no se renombra a v4.2 ni se crean versiones nuevas; no se ejecutan cálculos de Mn ni de fosforeno",
+  "01-12-2026: separación como línea exploratoria aprobada por Lázaro (t283u, «Realizar todo lo que propones»)"
+ ],
+ "proximo_paso": "Que Lázaro apruebe las fuentes de geometría y el CAS inicial (CAS(3,5) Mn(IV) S=3/2 y CAS(4,4) fosforeno) antes de ejecutar ningún cálculo de esos sistemas"
+}

@@ -1,0 +1,5 @@
+p_resp,p_parada_futilidad,n_esperado,p0,c_fut,n_min,n_max,tipo
+0.1,0.7458,23.95,0.2,0.05,10,40,simulacion
+0.2,0.2064,35.34,0.2,0.05,10,40,simulacion
+0.3,0.039,38.96,0.2,0.05,10,40,simulacion
+0.4,0.0068,39.8,0.2,0.05,10,40,simulacion

@@ -15,13 +15,23 @@ Este repositorio es una **propuesta de investigación**. No constituye un protoc
 | `docs/AURORA-REVERT_v4.1.md` | Dossier técnico v4.1 (correcciones sobre la base v4.0) | [CC BY 4.0](LICENSE-docs) |
 | `docs/validacion/` | Plan de validación, guía de revisores y nota de reproducibilidad | [CC BY 4.0](LICENSE-docs) |
 | `data/proyecto.json` | Ficha del proyecto (esquema `llp.proyecto.v1`) | [CC BY 4.0](LICENSE-docs) |
-| `code/aurora_quantum_hybrid_v4_1.py` | Solver QUBO clásico y VQE didáctico (H₂/STO-3G) | [MIT](LICENSE) |
+| `code/aurora_quantum_hybrid_v4_1.py` | Solver QUBO clásico y VQE con Hamiltoniano **DIDÁCTICO** (H₂/STO-3G; no modela MnO₂ ni BPQDs) | [MIT](LICENSE) |
+| `code/simulacion_regla_bayesiana_rediseno.py` | Curvas de operación de la regla bayesiana de parada (T-19). Simulación E2, no experimento | [MIT](LICENSE) |
+| `docs/verificacion_2026-11-28.md` | Verificación de fuentes y propuestas de mejora del 28-11-2026 | [CC BY 4.0](LICENSE-docs) |
 | `code/carreau_yasuda.py` | Viscosidad Carreau-Yasuda y métricas TAWSS/OSI | [MIT](LICENSE) |
 | `code/kedem_katchalsky.py` | Identidades y unidades SI de Kedem-Katchalsky | [MIT](LICENSE) |
-| `code/requirements.txt` | Dependencias de Python | — |
+| `code/kedem_katchalsky_tres_poros.py` | Modelo de tres poros (Olgac 2008); LC(MC) y unidad de WSS pendientes | [MIT](LICENSE) |
+| `code/pennes_arrhenius.py` | Pennes 1D + Arrhenius con control dimensional (pint); máx. E1; sin parámetros de láser | [MIT](LICENSE) |
+| `code/requirements.txt` | Dependencias de Python (`numpy`, `qiskit`, `pint`, `scipy`, `pyscf`, `pytest`) | — |
+| `tests/` | Suite `pytest` completa: recoge los tests `unittest` de `code/` y añade los de `pennes_arrhenius.py` y `kedem_katchalsky_tres_poros.py` | [MIT](LICENSE) |
+| `docs/mbm_ecuaciones.md` | Ecuaciones, unidades, validez y VVUQ del motor biofísico (revisión de ORÁCULO MESOSCÓPICO); máx. E1 | [CC BY 4.0](LICENSE-docs) |
+| `data/parametros_mbm_llp.json` | Tabla de 38 parámetros del motor biofísico con fuente o PENDIENTE (21 sin número) | [CC BY 4.0](LICENSE-docs) |
+| `data/mbm_vvuq_llp.json` | Hallazgos VVUQ H-01 a H-19 y su resolución | [CC BY 4.0](LICENSE-docs) |
+| `docs/plan_vqe_catalisis.md`, `data/plan_vqe_catalisis_llp.json` | Plan VQE de catálisis (Mn(IV), fosforeno) **no ejecutado**, línea exploratoria separada, E1; geometrías PENDIENTES | [CC BY 4.0](LICENSE-docs) |
+| `docs/correcciones_drive_v4_0.md` | Correcciones exactas para el Google Doc y el PDF v4.0 de Drive | [CC BY 4.0](LICENSE-docs) |
 | `CITATION.cff` | Metadatos de citación (CFF 1.2.0) | — |
 
-Repositorio Git **local**, sin remoto configurado.
+Repositorio Git con remoto `canelonemf-byte/aurora-revert` (rama `master`). DOI de Zenodo: 10.5281/zenodo.24564988.
 
 ## Cómo ejecutar las pruebas
 
@@ -31,14 +41,18 @@ Desde la raíz del repositorio (se recomienda el entorno virtual `.venv`, no ver
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r code/requirements.txt
-python3 code/aurora_quantum_hybrid_v4_1.py
-python3 code/carreau_yasuda.py
-python3 code/kedem_katchalsky.py
+python3 -m pytest tests          # suite completa (37 tests)
 ```
+
+Cada módulo de `code/` con tests propios también se puede ejecutar por separado (`python3 code/carreau_yasuda.py`, etc.).
 
 Los comandos exactos, semillas y el listado `pip freeze` del entorno en el que se verificaron las pruebas están en [`docs/validacion/REPRODUCIBILIDAD.md`](docs/validacion/REPRODUCIBILIDAD.md).
 
-El test VQE requiere Qiskit y se ejecuta de verdad en ese entorno. Sin Qiskit, ese test se omite y el resto (QUBO, reología, transporte) sigue siendo ejecutable solo con NumPy.
+El test VQE requiere Qiskit y el de procedencia del Hamiltoniano DIDÁCTICO requiere PySCF; con `code/requirements.txt` instalado se ejecutan de verdad y la suite no omite ningún test. El módulo térmico `code/pennes_arrhenius.py` y sus tests requieren `pint`.
+
+## Principio rector
+
+Primero la evidencia y la seguridad. Ninguna tecnología experimental se aplicará en seres humanos fuera de un ensayo autorizado. La computación cuántica es una línea exploratoria sin dependencia del MVP: el MVP se apoya solo en herramientas clásicas, y el VQE del repositorio usa un Hamiltoniano didáctico que se ejecuta en un simulador clásico, no en hardware cuántico.
 
 ## Viabilidad con tecnología actual
 

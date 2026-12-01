@@ -9,11 +9,20 @@ Revisión de aurora_quantum_hybrid.py (dossier v4.0, AURORA-REVERT-TECH-004).
 Contenido:
   1. Solver QUBO clásico por recocido simulado, con verificación por fuerza bruta.
      Usa solo NumPy. Se puede ejecutar y comprobar sin hardware cuántico.
-  2. Bloque VQE de DEMOSTRACIÓN (requiere qiskit). El Hamiltoniano de 2 cúbits es
-     DIDÁCTICO: sus coeficientes corresponden al ejemplo estándar del H2 en base
-     STO-3G reducido a 2 cúbits (distancia de equilibrio), usado solo como
-     demostración didáctica, no como modelo de MnO2 ni de BPQDs.
-     No es una medida de precisión química.
+  2. Bloque VQE de DEMOSTRACIÓN (requiere qiskit).
+
+  *** HAMILTONIANO DIDÁCTICO — NO ES UN MODELO DE MnO2 NI DE BPQDs ***
+     Los 5 coeficientes de Pauli están escritos a mano (redondeados a 4
+     decimales) y no se calculan aquí a partir de integrales moleculares.
+     Coinciden con el ejemplo estándar de H2 en STO-3G reducido a 2 cúbits
+     (R ≈ 0,735 Å, energía electrónica, sin repulsión nuclear): comprobado el
+     2026-11-28 con PySCF, E0 = −1,85720 Ha frente a E_FCI,elec = −1,85728 Ha
+     (diferencia 0,07 mHa por el redondeo). Para catálisis de MnO2/BPQDs estos
+     coeficientes son ARBITRARIOS: no contienen Mn, O ni P y no predicen nada
+     sobre los sitios catalíticos. Nivel: E1 (demostración de código), E0 para
+     cualquier afirmación sobre materiales. Línea exploratoria sin dependencia
+     del MVP. Ejecución en simulador statevector clásico, no en hardware cuántico.
+     Mejora propuesta (T-05): docs/verificacion_2026-11-28.md, sección VQE.
 
 No contiene: parámetros de láser, dosis, formulaciones, rutas de síntesis ni lógica
 de decisión clínica. No es un dispositivo ni una herramienta de uso en pacientes.
@@ -123,8 +132,19 @@ class OptimizadorRecocidoAdaptativo:
         return self.mejor_pos, self.mejor_costo
 
 
+ETIQUETA_HAMILTONIANO = (
+    "DIDACTICO: coeficientes escritos a mano (H2/STO-3G reducido a 2 cubits, "
+    "redondeados); no son integrales de MnO2 ni de BPQDs; E1 codigo, E0 materiales"
+)
+
+
 def _hamiltoniano_toy():
-    """Los coeficientes corresponden al ejemplo estándar del H2 en base STO-3G reducido a 2 cúbits (distancia de equilibrio), usado solo como demostración didáctica, no como modelo de MnO2 ni de BPQDs."""
+    """HAMILTONIANO DIDÁCTICO (véase ETIQUETA_HAMILTONIANO).
+
+    Coeficientes escritos a mano del ejemplo estándar de H2 en STO-3G reducido a
+    2 cúbits (R ≈ 0,735 Å, solo parte electrónica). Solo demuestra el flujo VQE;
+    no es un modelo de MnO2 ni de BPQDs ni una medida de precisión química.
+    """
     from qiskit.quantum_info import SparsePauliOp
     return SparsePauliOp.from_list([
         ("II", -1.0523),
@@ -238,6 +258,13 @@ class TestQUBOClasico(unittest.TestCase):
         self.assertAlmostEqual(e_sa, e_bf, places=6)
 
 
+class TestEtiquetaDidactica(unittest.TestCase):
+
+    def test_etiqueta_presente(self):
+        self.assertIn("DIDACTICO", ETIQUETA_HAMILTONIANO)
+        self.assertIn("DIDÁCTICO", _hamiltoniano_toy.__doc__)
+
+
 class TestVQEToy(unittest.TestCase):
 
     def setUp(self):
@@ -251,6 +278,19 @@ class TestVQEToy(unittest.TestCase):
         # No valida un modelo de MnO2 ni de BPQDs, ni precisión química de materiales.
         r = ejecutar_vqe_toy(seed=42, reps=2)
         self.assertLess(r["error_absoluto_mHa"], 1.6)
+
+    def test_coeficientes_coinciden_con_h2_fci_si_hay_pyscf(self):
+        # Comprobación de procedencia: no convierte el Hamiltoniano en un modelo de materiales.
+        try:
+            from pyscf import fci, gto, scf
+        except ImportError:
+            self.skipTest("pyscf no instalado: comprobación de procedencia omitida")
+        mol = gto.M(atom="H 0 0 0; H 0 0 0.735", basis="sto-3g", unit="Angstrom", verbose=0)
+        mf = scf.RHF(mol).run()
+        e_fci, _ = fci.FCI(mf).kernel()
+        e_elec = e_fci - mol.energy_nuc()
+        e0 = float(np.linalg.eigvalsh(_hamiltoniano_toy().to_matrix())[0])
+        self.assertLess(abs(e0 - e_elec) * 1000.0, 0.5)
 
 
 if __name__ == "__main__":

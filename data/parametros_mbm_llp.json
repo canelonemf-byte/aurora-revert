@@ -1,0 +1,443 @@
+{
+ "proyecto": {
+  "meta": {
+   "id": "aurora-revert-mbm-parametros",
+   "nombre": "AURORA-REVERT · MBM · tabla de parámetros",
+   "esquema": "llp.proyecto.v1.1",
+   "estado": "integrado_local_2026_12_01",
+   "fecha": "2026-11-28",
+   "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+   "orcid": "0000-0001-8601-1963",
+   "licencias": {
+    "documentos": "CC BY 4.0",
+    "codigo": "MIT"
+   },
+   "aviso": [
+    "El modelo no es la realidad",
+    "Una simulación no es un experimento",
+    "Nivel máximo E1 hasta calibración en fantoma",
+    "Lo no verificado figura como PENDIENTE DE VERIFICACIÓN, sin número"
+   ],
+   "escala": "E0-E6",
+   "origen": "ORÁCULO MESOSCÓPICO, revisión del 28-11-2026; integrado por AGs-Core Supervisor v3 el 01-12-2026",
+   "verificacion_doi_2026_12_01": "DOI recomprobados en Crossref el 01-12-2026 (todos resuelven)"
+  },
+  "objetivo": "Tabla de parámetros del MBM con valor, unidades, fuente verificada (DOI/URL) o PENDIENTE, incertidumbre y nivel E (máximo E1).",
+  "datos_clave": {
+   "fecha_verificacion": "2026-11-28",
+   "metodo_verificacion": "DOI comprobados en Crossref; valores leídos en el resumen o el extracto indicados en cada fila",
+   "n_parametros": 38,
+   "n_pendientes": 21,
+   "parametros": [
+    {
+     "id": "p01",
+     "magnitud": "μ0 (Carreau)",
+     "valor": 0.056,
+     "unidades": "Pa·s",
+     "fuente": "Cho YI, Kensey KR. Biorheology 1991;28(3-4):241-262. DOI 10.3233/bir-1991-283-415",
+     "incertidumbre": "no reportada en el extracto leído; dispersión entre conjuntos de datos (Fig. 1) PENDIENTE",
+     "nivel_e": "E1",
+     "nota": "Texto primario (extracto): 0.56 poise; datos de sangre total con hematocrito 33–45 %"
+    },
+    {
+     "id": "p02",
+     "magnitud": "μ∞ (Carreau)",
+     "valor": 0.00345,
+     "unidades": "Pa·s",
+     "fuente": "Cho YI, Kensey KR. Biorheology 1991;28(3-4):241-262. DOI 10.3233/bir-1991-283-415",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E1",
+     "nota": "Texto primario: viscosidad constante ≈ 0.0345 poise por encima de 200 s^-1"
+    },
+    {
+     "id": "p03",
+     "magnitud": "λ (Carreau)",
+     "valor": 3.313,
+     "unidades": "s",
+     "fuente": "Cho YI, Kensey KR. Biorheology 1991;28(3-4):241-262. DOI 10.3233/bir-1991-283-415 (fila de la tabla 2 leída en secundarias concordantes)",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p04",
+     "magnitud": "n (Carreau)",
+     "valor": 0.3568,
+     "unidades": "1",
+     "fuente": "Cho YI, Kensey KR. Biorheology 1991;28(3-4):241-262. DOI 10.3233/bir-1991-283-415 (ídem)",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p05",
+     "magnitud": "a (Carreau)",
+     "valor": 2,
+     "unidades": "1",
+     "fuente": "Definición del modelo de Carreau (caso a=2 de Carreau-Yasuda)",
+     "incertidumbre": "exacto por definición",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p06",
+     "magnitud": "λ, n, a (Carreau-Yasuda)",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "s, 1, 1",
+     "fuente": "Atribuido a Cho y Kensey 1991 (tabla 2, modelo 7); fila no visible en el extracto primario",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E0",
+     "nota": "El dossier usa 1.902 s, 0.22, 1.25; secundaria concordante: DOI 10.1007/978-1-4020-5690-1_4, que según Crossref (01-12-2026) es Sequeira A, Janela J, «An Overview of Some Mathematical Models of Blood Rheology», no «Robertson et al. 2008»; atribución corregida"
+    },
+    {
+     "id": "p07",
+     "magnitud": "Hematocrito de los datos de Cho y Kensey",
+     "valor": "33–45",
+     "unidades": "%",
+     "fuente": "Cho YI, Kensey KR. Biorheology 1991;28(3-4):241-262. DOI 10.3233/bir-1991-283-415 (texto primario, extracto: Fig. 1)",
+     "incertidumbre": "rango de los datos compilados",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p08",
+     "magnitud": "Temperatura de medida de esos datos",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "K",
+     "fuente": "No consta en el extracto primario; datos compilados de varios autores",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p09",
+     "magnitud": "ρ_b densidad de la sangre",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "kg·m^-3",
+     "fuente": "Primaria candidata: Trudnowski RJ, Rico RC. Clin Chem 1974;20(5):615-616, DOI 10.1093/clinchem/20.5.615 (valor no leído); revisión: Kenner 1989, DOI 10.1007/BF01907921",
+     "incertidumbre": "depende del hematocrito y de las proteínas (Kenner 1989)",
+     "nivel_e": "E0",
+     "nota": "El dossier usa 1060. Una secundaria (PMC13019608, 2026) da 1055–1060 a 37 °C: 1060 queda en el extremo alto"
+    },
+    {
+     "id": "p10",
+     "magnitud": "Umbral TAWSS bajo",
+     "valor": 0.4,
+     "unidades": "Pa",
+     "fuente": "Malek AM, Alper SL, Izumo S. JAMA 1999;282(21):2035. DOI 10.1001/jama.282.21.2035 (< 4 dyn/cm²)",
+     "incertidumbre": "umbral de revisión, sin intervalo",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p11",
+     "magnitud": "Umbral OSI alto",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "1",
+     "fuente": "Sin fuente para 0.25. Peiffer et al. 2013 (revisión sistemática, DOI 10.1093/cvr/cvt044): no hay un corte validado universal",
+     "incertidumbre": "usar análisis de sensibilidad del umbral (p. ej. 0.1–0.3)",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p12",
+     "magnitud": "R constante de los gases",
+     "valor": 8.314462618,
+     "unidades": "J·mol^-1·K^-1",
+     "fuente": "SI 2019 (constante exacta a partir de N_A y k_B)",
+     "incertidumbre": "exacta",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p13",
+     "magnitud": "A Arrhenius (arteria humana)",
+     "valor": 5.6e+63,
+     "unidades": "s^-1",
+     "fuente": "Agah R, Pearce JA, Welch AJ, Motamedi M. Lasers Surg Med 1994;15(2):176-184. DOI 10.1002/lsm.1900150205",
+     "incertidumbre": "no indicada en el resumen; fuertemente correlacionada con Ea (compensación). PENDIENTE",
+     "nivel_e": "E1",
+     "nota": "Calibrado con 80 lesiones a 66–76 °C y 15–1500 s; fuera de ese rango es extrapolación"
+    },
+    {
+     "id": "p14",
+     "magnitud": "Ea Arrhenius (arteria humana)",
+     "valor": 430000,
+     "unidades": "J·mol^-1",
+     "fuente": "Agah et al. 1994 (ídem)",
+     "incertidumbre": "ídem",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p15",
+     "magnitud": "T_crit (k = 1 s^-1) derivada de p13 y p14",
+     "valor": 352.33,
+     "unidades": "K",
+     "fuente": "Calculado aquí: Ea/(R ln A)",
+     "incertidumbre": "hereda la de p13 y p14",
+     "nivel_e": "E1",
+     "nota": "79.2 °C"
+    },
+    {
+     "id": "p16",
+     "magnitud": "Ω de referencia",
+     "valor": 0.53,
+     "unidades": "1",
+     "fuente": "Henriques y Moritz 1947: inicio de eritema en piel porcina (1.er grado). Fuente secundaria verificada: Pearce, notas del taller IEEE EMBC 2015, https://www.embs.org/wp-content/uploads/2016/08/ws2015_5_Pearce_notes.pdf",
+     "incertidumbre": "umbral, no medida",
+     "nivel_e": "E0",
+     "nota": "Origen en literatura de quemaduras cutáneas, no en arteria. F = 1 - e^-0.53 = 41.1 %. Referencia, no límite de necrosis"
+    },
+    {
+     "id": "p17",
+     "magnitud": "Ω convención de daño irreversible",
+     "valor": 1,
+     "unidades": "1",
+     "fuente": "Convención de la cinética de primer orden: F = 1 - e^-1 = 63.2 % (Pearce 2015; Agah 1994 define su propio umbral)",
+     "incertidumbre": "—",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p18",
+     "magnitud": "Profundidad > 150 µm desde la interfaz placa-media",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "m",
+     "fuente": "Origen no localizado. En literatura de quemaduras, Ω = 0.53 se evalúa en la capa basal (~0.1 mm, atribuido a Ye y He, citado en PMC5615561); no hay vínculo verificado con 150 µm",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p19",
+     "magnitud": "k_t, ρ_t, c_t de la pared arterial",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "W·m^-1·K^-1; kg·m^-3; J·kg^-1·K^-1",
+     "fuente": "Candidata: base de datos IT'IS (Blood Vessel Wall), valores no leídos",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p20",
+     "magnitud": "ω_b perfusión de la media",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "s^-1",
+     "fuente": "Sin fuente; aplicabilidad de Pennes en la media dudosa",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p21",
+     "magnitud": "h_lumen convección luminal",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "W·m^-2·K^-1",
+     "fuente": "Sin fuente; depende del flujo",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p22",
+     "magnitud": "μ_a, μ_s' a 1470 nm",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "m^-1",
+     "fuente": "Sin fuente",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p23",
+     "magnitud": "R_cell radio de célula endotelial",
+     "valor": 1.5e-05,
+     "unidades": "m",
+     "fuente": "Olgac U, Kurtcuoglu V, Poulikakos D. Am J Physiol Heart Circ Physiol 2008;294(2):H909-H919. DOI 10.1152/ajpheart.01082.2007 (texto primario, extracto)",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p24",
+     "magnitud": "w semiancho de unión permeable (leaky junction)",
+     "valor": 2e-08,
+     "unidades": "m",
+     "fuente": "Olgac et al. 2008 (ídem)",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p25",
+     "magnitud": "l_lj longitud de unión permeable",
+     "valor": 2e-06,
+     "unidades": "m",
+     "fuente": "Olgac et al. 2008 (ídem)",
+     "incertidumbre": "no reportada",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p26",
+     "magnitud": "SI(WSS) coeficientes 0.380, 0.790, 0.225, 0.043",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "1; Pa^-1",
+     "fuente": "Solo en secundarias: Kim y Giddens 2015, DOI 10.1115/1.4028969 (arXiv 1409.0653 omite los signos negativos)",
+     "incertidumbre": "—",
+     "nivel_e": "E0",
+     "nota": "Forma: SI = a1 e^(-b1 WSS) + a2 e^(-b2 WSS)"
+    },
+    {
+     "id": "p27",
+     "magnitud": "MC(SI) = c e^(d SI)",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "células por 0.64 mm²",
+     "fuente": "Secundarias concordantes (c = 0.003797, d = 14.75); primaria no leída",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p28",
+     "magnitud": "LC(MC)",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "células por 0.64 mm²",
+     "fuente": "DISCREPANCIA entre secundarias: 0.307 + 0.805·MC (Kim y Giddens 2015) frente a 0.307 + 0.805·MC/0.453 (Hernández-López et al. 2021, DOI 10.3389/fbioe.2021.690685)",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p29",
+     "magnitud": "L_p,nj conductividad de uniones normales",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "m·Pa^-1·s^-1",
+     "fuente": "Secundaria: 1.984e-12 atribuido a Tedgui y Lever 1984 (Hernández-López 2021); primaria no leída",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p30",
+     "magnitud": "σ_d proteínas plasmáticas (albúmina)",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "1",
+     "fuente": "Sin fuente verificada",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p31",
+     "magnitud": "σ_f LDL",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "1",
+     "fuente": "Sin fuente verificada (Olgac 2008 lo calcula por teoría de poros)",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p32",
+     "magnitud": "P_e LDL",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "m·s^-1",
+     "fuente": "Sin fuente verificada",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p33",
+     "magnitud": "μ_p viscosidad del plasma",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "Pa·s",
+     "fuente": "Secundaria: 0.001 atribuido a Milnor 1989 (Hernández-López 2021)",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p34",
+     "magnitud": "k_cat(pH), K_m de MnO2 frente a H2O2",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "s^-1; mol·m^-3",
+     "fuente": "Sin fuente",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p35",
+     "magnitud": "Φ_M1 y k_end",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "Φ_M1: células·m^-3 → k_end: mol·célula^-1·s^-1 (o Φ_M1 adimensional → k_end: mol·m^-3·s^-1)",
+     "fuente": "Propuesta de unidades coherentes (test dimensional en test_mbm_ampliacion.py)",
+     "incertidumbre": "—",
+     "nivel_e": "E0",
+     "nota": "El producto k_end Φ_M1 debe ser mol·m^-3·s^-1"
+    },
+    {
+     "id": "p36",
+     "magnitud": "Ea,cat dependencia térmica de k_cat (acoplamiento con el láser)",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "J·mol^-1",
+     "fuente": "Sin fuente",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    },
+    {
+     "id": "p37",
+     "magnitud": "F_s factor de seguridad GCI (3 mallas)",
+     "valor": 1.25,
+     "unidades": "1",
+     "fuente": "Celik IB, Ghia U, Roache PJ, Freitas CJ. J Fluids Eng 2008;130(7):078001. DOI 10.1115/1.2960953",
+     "incertidumbre": "—",
+     "nivel_e": "E1"
+    },
+    {
+     "id": "p38",
+     "magnitud": "Umbrales VVUQ internos (GCI 3 %, TAWSS 10 %, FFR 0.05, masa 1e-6, ICC 0.90)",
+     "valor": "PENDIENTE DE VERIFICACIÓN",
+     "unidades": "%, 1",
+     "fuente": "Criterios del dossier sin justificación bibliográfica; ICC: interpretación > 0.90 'excelente' según Koo y Li 2016, DOI 10.1016/j.jcm.2016.02.012",
+     "incertidumbre": "—",
+     "nivel_e": "E0"
+    }
+   ]
+  },
+  "tareas": [
+   {
+    "id": "PAR-T01",
+    "tarea": "Cotejar la tabla 2 primaria de Cho y Kensey 1991 (filas Carreau y CY) y la temperatura de los datos",
+    "estado": "pendiente",
+    "prioridad": "alta",
+    "responsable": "ORÁCULO",
+    "fecha": "2026-12-05"
+   },
+   {
+    "id": "PAR-T02",
+    "tarea": "Obtener el texto completo de Olgac 2008 y resolver la discrepancia LC(MC)",
+    "estado": "pendiente",
+    "prioridad": "alta",
+    "responsable": "ORÁCULO",
+    "fecha": "2026-12-05"
+   },
+   {
+    "id": "PAR-T03",
+    "tarea": "Leer el valor primario de Trudnowski y Rico 1974 para ρ_b",
+    "estado": "pendiente",
+    "prioridad": "media",
+    "responsable": "ORÁCULO",
+    "fecha": "2026-12-05"
+   },
+   {
+    "id": "PAR-T04",
+    "tarea": "Justificar o sustituir OSI > 0.25 y los 150 µm",
+    "estado": "pendiente",
+    "prioridad": "alta",
+    "responsable": "Lázaro López Paz",
+    "fecha": "2026-12-15"
+   }
+  ],
+  "riesgos": [
+   {
+    "id": "PAR-R01",
+    "riesgo": "Usar los valores de secundaria como primarios",
+    "mitigacion": "Se marcan PENDIENTE sin número"
+   },
+   {
+    "id": "PAR-R02",
+    "riesgo": "Extrapolar A y Ea de Agah fuera de 66–76 °C",
+    "mitigacion": "Declararlo como extrapolación en la UQ"
+   }
+  ],
+  "decisiones": [
+   {
+    "fecha": "2026-11-28",
+    "texto": "Los valores sin cotejo primario no llevan número en la columna valor; el valor del dossier o de la secundaria va en la nota."
+   },
+   {
+    "fecha": "2026-12-01",
+    "texto": "Integrado en data/parametros_mbm_llp.json sin cambiar valores; solo se normaliza la autoría y se corrige la atribución de la secundaria de p06 tras Crossref."
+   }
+  ],
+  "proximo_paso": "Cerrar PAR-T01 a PAR-T04; ningún valor PENDIENTE recibe número sin fuente primaria."
+ }
+}

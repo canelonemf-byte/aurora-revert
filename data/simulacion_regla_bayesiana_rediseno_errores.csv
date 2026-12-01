@@ -1,0 +1,8 @@
+nombre,error_tipo_i,error_tipo_ii,potencia_theta_025,n_esperado_theta_010,n_esperado_theta_025
+referencia_supuesta,0.0,0.9782,0.0218,20.0,19.89
+solo_mas_n_40,0.0,0.9437,0.0563,40.0,39.12
+solo_umbral_c_075,0.001,0.8971,0.1029,19.99,19.27
+solo_theta_max_015,0.0129,0.6629,0.3371,19.88,17.21
+propuesto_a_n40_tmax015_c075,0.0942,0.1727,0.8273,37.54,19.16
+propuesto_b_n60_tmax015_c085,0.0412,0.1562,0.8438,58.29,28.88
+propuesto_a_prior_debil,0.2509,0.0903,0.9097,31.82,12.3

@@ -19,7 +19,9 @@
         "eu_ai_act",
         "mdr"
       ],
-      "esquema": "llp.proyecto.v1"
+      "esquema": "llp.proyecto.v1",
+      "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+      "escala_evidencia": "E0-E6"
     },
     "objetivo": "Cartera modular de investigación traslacional sobre estabilización y regresión parcial de placa aterosclerótica, sin uso fuera de ensayos autorizados.",
     "datos_clave": [
@@ -51,6 +53,31 @@
       {
         "tipo": "hipotesis",
         "texto": "Hemodinamica no newtoniana con transporte transmural calibrado",
+        "nivel": "E1"
+      },
+      {
+        "tipo": "simulacion",
+        "texto": "Regla bayesiana redisenada (supuestos: prior Beta(1,9), theta_aceptable 0,10, theta_inaceptable 0,25): N=40, theta_max=0,15, c=0,75 da P(parada|0,25)=0,827 y P(parada|0,10)=0,094; N=60, c=0,85 da 0,844 y 0,041",
+        "nivel": "E2"
+      },
+      {
+        "tipo": "dato",
+        "texto": "Reglamento (UE) 2026/1744, DO L de 24-07-2026, en vigor 27-07-2026: alto riesgo Anexo III desde 2-12-2027 y Anexo I desde 2-08-2028",
+        "nivel": "normativa_vigente"
+      },
+      {
+        "tipo": "dato",
+        "texto": "Arrhenius para arteria humana: A=5,6e63 s^-1, Ea=430 kJ/mol, calibrado entre 66 y 76 C (Agah et al., Lasers Surg Med 1994, doi 10.1002/lsm.1900150205)",
+        "nivel": "E1"
+      },
+      {
+        "tipo": "hipotesis",
+        "texto": "Umbral Omega=0,53 (procede de piel), profundidad >150 um y OSI>0,25 para arteria: sin fuente arterial",
+        "nivel": "E0"
+      },
+      {
+        "tipo": "plan",
+        "texto": "Plan VQE de catalisis (Mn(IV) CAS(3,5) y fosforeno CAS(4,4)) frente a CASCI, no ejecutado; geometrias PENDIENTES (docs/plan_vqe_catalisis.md)",
         "nivel": "E1"
       }
     ],
@@ -89,16 +116,16 @@
       },
       {
         "id": "T-05",
-        "tarea": "Sustituir el Hamiltoniano de juguete por un espacio activo calculado",
-        "estado": "pendiente",
+        "tarea": "Sustituir el Hamiltoniano didactico por un espacio activo calculado: plan de ORDENADOR HIBRIDO integrado (docs/plan_vqe_catalisis.md, data/plan_vqe_catalisis_llp.json); sin calculos hasta aprobar geometrias y CAS",
+        "estado": "en_espera_aprobacion",
         "prioridad": "media",
-        "responsable": "",
-        "fecha": ""
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-12-01"
       },
       {
         "id": "T-06",
-        "tarea": "Unificar umbrales de ICC, Omega y error CFD",
-        "estado": "pendiente",
+        "tarea": "Unificar umbrales de ICC, Omega y error CFD. Omega unificado como referencia a >150 um (E0); ICC(2,1) con LI IC95 > 0,90; error de validacion TAWSS < 10 %",
+        "estado": "en_curso",
         "prioridad": "media",
         "responsable": "",
         "fecha": ""
@@ -114,9 +141,41 @@
       {
         "id": "T-08",
         "tarea": "Confirmar publicacion en el DOUE del Digital Omnibus sobre IA",
+        "estado": "hecho",
+        "prioridad": "media",
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-11-28"
+      },
+      {
+        "id": "T-19",
+        "tarea": "Redisenar la regla bayesiana de parada por toxicidad (theta_max entre valor aceptable e inaceptable, mas N, umbral mas bajo; futilidad opcional); simulacion en code/simulacion_regla_bayesiana_rediseno.py. Id tomado de la v4.2.1, cuyo texto no esta en este repositorio: PENDIENTE DE VERIFICACION",
+        "estado": "en_curso",
+        "prioridad": "prioritaria",
+        "responsable": "Lázaro López Paz",
+        "fecha": "2026-11-28"
+      },
+      {
+        "id": "T-20",
+        "tarea": "Editar el Google Doc y el PDF v4.0 de Drive segun docs/correcciones_drive_v4_0.md (Davletov y agosto 2026)",
         "estado": "pendiente",
         "prioridad": "media",
-        "responsable": "",
+        "responsable": "Lázaro López Paz",
+        "fecha": ""
+      },
+      {
+        "id": "T-21",
+        "tarea": "Decidir sobre el DOI de Zenodo 10.5281/zenodo.24564988, cuyo registro se elimino el 29-11-2026 (nuevo deposito o retirar la cita)",
+        "estado": "pendiente",
+        "prioridad": "media",
+        "responsable": "Lázaro López Paz",
+        "fecha": ""
+      },
+      {
+        "id": "T-22",
+        "tarea": "Cerrar parametros PENDIENTES del MBM (fila Carreau-Yasuda, rho_b, LC(MC), unidad WSS de Olgac 2008, propiedades termicas)",
+        "estado": "pendiente",
+        "prioridad": "media",
+        "responsable": "ORACULO MESOSCOPICO",
         "fecha": ""
       }
     ],
@@ -145,8 +204,16 @@
       {
         "fecha": "2026-11-26",
         "texto": "Se aplica la edicion v4.1: autoria de Lazaro Lopez Paz; VERVE-102 como fase 1 (Vafai et al., NEJM 2026;395(7):648-659, PMID 42187087); citas completas del laser y de los BPQDs con contrapunto de seguridad; calendario del Reglamento (UE) 2024/1689 modificado por 2026/1744 (Anexo III desde el 2-12-2027, Anexo I desde el 2-08-2028, art. 50 desde el 2-08-2026); eliminacion de la pauta cuantitativa de colchicina; codigo en code/aurora_quantum_hybrid_v4_1.py con Hamiltoniano didactico H2/STO-3G. Sobre T-04: no se localizo fuente corporativa primaria para la cifra de reduccion de LDL-C durante 18-22 meses en primates, de modo que E-006 permanece retirada en nivel E0; el dato corporativo verificado de STX-1150 sigue en E-002 (fase 1, Form 10-Q)."
+      },
+      {
+        "fecha": "2026-11-28",
+        "texto": "Verificacion del 28-11-2026 aplicada en local, sin commit ni push: VERVE-102 confirmado (fase 1 segun NEJM; fase 1b segun Lilly), AI Act confirmado en DOUE, Hamiltoniano etiquetado DIDACTICO, nueva simulacion de la regla bayesiana (T-19). Commit y push pendientes de decision de Lazaro via Jefe de gabinete."
+      },
+      {
+        "fecha": "2026-12-01",
+        "texto": "Integracion en commit local aprobada por Lazaro (t283u), sin push: revision MBM de ORACULO MESOSCOPICO (tabla de parametros, VVUQ, ecuaciones, tests), plan VQE de ORDENADOR HIBRIDO como plan exploratorio separado (E1, no ejecutado) y correcciones para la v4.0 de Drive. T-19 se mantiene como simulacion E2; la fisica acoplada conserva el tope E1. Se eliminan las 8 copias .bak del 01-12-2026."
       }
     ],
-    "proximo_paso": "Ejecutar las suites de code/aurora_quantum_hybrid_v4_1.py, code/carreau_yasuda.py y code/kedem_katchalsky.py, y abordar T-05 a T-08. Para contratacion y revision por pares, ver docs/validacion/."
+    "proximo_paso": "Lazaro: «sube» para el push; aprobar geometrias y CAS inicial del plan VQE; aportar el CSV/script v4.2.1 de T-19; editar la v4.0 en Drive; decidir sobre el DOI de Zenodo; fijar con el equipo clinico los parametros de la regla bayesiana (T-19)"
   }
 }
